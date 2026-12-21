@@ -45,16 +45,28 @@
   .chip-risk { background:var(--orange-light); color:#7c2d12; }
   .chip-flow { background:var(--purple-light); color:#4c1d95; }
 
-  /* ===== CASE CARDS ===== */
-  .case-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:28px; overflow:hidden; transition:box-shadow .2s; }
-  .case-card:hover { box-shadow:var(--shadow-lg); }
-  .case-header { padding:22px 26px 14px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
-  .case-header h2 { font-size:1.3rem; flex:1; min-width:260px; }
+  /* ===== COLLAPSIBLE CASE CARDS ===== */
+  details.case-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:20px; overflow:hidden; transition:box-shadow .2s; }
+  details.case-card:hover { box-shadow:var(--shadow-lg); }
+  details.case-card summary { cursor:pointer; list-style:none; padding:22px 26px; }
+  details.case-card summary::-webkit-details-marker { display:none; }
+  details.case-card[open] summary { border-bottom:1px solid var(--border); }
+  .case-summary-header { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .case-summary-header h2 { font-size:1.25rem; flex:1; min-width:240px; }
   .value-badge { display:inline-flex; align-items:center; gap:5px; font-size:.78rem; font-weight:700; padding:5px 12px; border-radius:20px; white-space:nowrap; }
   .badge-time { background:var(--accent-light); color:var(--accent-dark); }
   .badge-money { background:var(--green-light); color:#14532d; }
   .badge-risk { background:var(--orange-light); color:#7c2d12; }
   .badge-flow { background:var(--purple-light); color:#4c1d95; }
+  .case-summary-preview { color:var(--muted); font-size:.9rem; margin-top:10px; }
+  .case-summary-metrics { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .mini-metric { display:flex; flex-direction:column; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px 14px; }
+  .mini-metric .num { font-size:1.1rem; font-weight:800; color:var(--accent); line-height:1.2; }
+  .mini-metric .label { font-size:.7rem; color:var(--muted); }
+  .expand-hint { display:inline-block; margin-top:14px; font-size:.82rem; font-weight:600; color:var(--accent); }
+  details .hint-close { display:none; }
+  details[open] .hint-open { display:none; }
+  details[open] .hint-close { display:inline; }
   .case-body { padding:22px 26px; }
 
   .section-title { font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:10px; margin-top:18px; }
@@ -88,23 +100,29 @@
   .method-num { font-size:2rem; font-weight:800; color:var(--accent-light); line-height:1; flex-shrink:0; width:52px; text-align:center; }
   .method-step h3 { font-size:1.05rem; margin-bottom:4px; }
   .method-step p { font-size:.9rem; color:var(--muted); }
+  .method-step.legal { border-left:4px solid var(--accent); }
 
   /* ===== VALUE FORMULA ===== */
   .formula-card { background:linear-gradient(135deg,#1e3a5f,#2563eb); color:#fff; border-radius:20px; padding:36px 32px; margin-bottom:28px; box-shadow:var(--shadow-lg); }
   .formula-card h2 { font-size:1.4rem; margin-bottom:6px; }
   .formula-card .sub { opacity:.85; font-size:.92rem; margin-bottom:24px; }
-
   .formula { display:flex; align-items:center; justify-content:center; gap:26px; margin:24px 0 34px; flex-wrap:wrap; }
   .formula-label { font-size:1.8rem; font-weight:800; letter-spacing:.01em; }
   .formula-fraction { display:flex; flex-direction:column; align-items:center; }
-  .formula-fraction .numerator,
-  .formula-fraction .denominator { font-size:1.05rem; font-weight:600; padding:10px 18px; text-align:center; }
+  .formula-fraction .numerator, .formula-fraction .denominator { font-size:1.05rem; font-weight:600; padding:10px 18px; text-align:center; }
   .formula-fraction .fraction-line { width:100%; height:4px; background:#fff; border-radius:2px; margin:4px 0; }
-
   .formula-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:8px; }
   .formula-var { background:rgba(255,255,255,.1); border-radius:12px; padding:16px; }
   .formula-var .var-name { font-weight:700; font-size:.95rem; margin-bottom:4px; color:#fde68a; }
   .formula-var .var-desc { font-size:.85rem; opacity:.9; }
+
+  /* ===== LEGAL GUARANTEES ===== */
+  .legal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .legal-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; }
+  .legal-card .icon { font-size:1.8rem; margin-bottom:10px; }
+  .legal-card h3 { font-size:1.05rem; margin-bottom:8px; }
+  .legal-card ul { padding-left:18px; }
+  .legal-card li { font-size:.86rem; color:var(--muted); margin-bottom:6px; }
 
   /* ===== REASONS ===== */
   .reasons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
@@ -112,6 +130,19 @@
   .reason-card .icon { font-size:1.8rem; margin-bottom:10px; }
   .reason-card h3 { font-size:1rem; margin-bottom:6px; }
   .reason-card p { font-size:.88rem; color:var(--muted); }
+
+  /* ===== FAQ ===== */
+  details.faq-item { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:12px; overflow:hidden; }
+  details.faq-item summary { cursor:pointer; list-style:none; padding:18px 22px; font-weight:600; font-size:.98rem; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  details.faq-item summary::-webkit-details-marker { display:none; }
+  details.faq-item summary::after { content:'+'; font-size:1.4rem; color:var(--accent); font-weight:700; flex-shrink:0; }
+  details.faq-item[open] summary::after { content:'−'; }
+  details.faq-item[open] summary { border-bottom:1px solid var(--border); }
+  .faq-answer { padding:18px 22px; font-size:.9rem; color:var(--muted); }
+  .faq-answer p { margin-bottom:10px; }
+  .faq-answer ul { padding-left:20px; margin-top:6px; }
+  .faq-answer li { margin-bottom:6px; }
+  .faq-answer strong { color:var(--text); }
 
   /* ===== SKILLS ===== */
   .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
@@ -153,7 +184,7 @@
   <!-- ===== VALUE TYPES LEGEND ===== -->
   <div class="section-head">
     <h2>Кейсы по типу ценности</h2>
-    <p>Каждое решение закрывает конкретный тип бизнес-боли</p>
+    <p>Каждое решение закрывает конкретный тип бизнес-боли. Нажмите, чтобы развернуть кейс.</p>
   </div>
   <div class="value-legend">
     <a class="value-chip chip-time" href="#case-time">⏱ Экономия времени</a>
@@ -163,11 +194,20 @@
   </div>
 
   <!-- ===== CASE 1: TIME ===== -->
-  <div class="case-card" id="case-time">
-    <div class="case-header">
-      <h2>Автоматизация приоритизации задач при планировании</h2>
-      <span class="value-badge badge-time">⏱ Экономия времени</span>
-    </div>
+  <details class="case-card" id="case-time">
+    <summary>
+      <div class="case-summary-header">
+        <h2>Автоматизация приоритизации задач при планировании</h2>
+        <span class="value-badge badge-time">⏱ Экономия времени</span>
+      </div>
+      <p class="case-summary-preview">Тимлиды и руководители тратили часы на ручную сборку и приоритизацию задач → теперь десятки минут. Качество планирования выросло кратно.</p>
+      <div class="case-summary-metrics">
+        <div class="mini-metric"><span class="num">−95%</span><span class="label">время планирования</span></div>
+        <div class="mini-metric"><span class="num">кратно</span><span class="label">меньше ошибок</span></div>
+        <div class="mini-metric"><span class="num">1-2 FTE</span><span class="label">высвобождение</span></div>
+      </div>
+      <span class="expand-hint"><span class="hint-open">Развернуть кейс ▾</span><span class="hint-close">Свернуть кейс ▴</span></span>
+    </summary>
     <div class="case-body">
       <div class="section-title">Проблема</div>
       <p>Тимлиды и руководители тратили значительное время на планирование. Из-за отсутствия единой картины по всем задачам допускались ошибки приоритизации, приводившие к множественным корректировкам.</p>
@@ -212,14 +252,23 @@
         💡 Ключевой эффект: экономия времени позволила выделить сотрудника в помощь одному из проектов без ухудшения качества планирования.
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- ===== CASE 2: MONEY ===== -->
-  <div class="case-card" id="case-money">
-    <div class="case-header">
-      <h2>Автоматизация отчёта по трудозатратам «план / факт / ёмкость»</h2>
-      <span class="value-badge badge-money">💰 Предотвращение убытков</span>
-    </div>
+  <details class="case-card" id="case-money">
+    <summary>
+      <div class="case-summary-header">
+        <h2>Автоматизация отчёта по трудозатратам «план / факт / ёмкость»</h2>
+        <span class="value-badge badge-money">💰 Предотвращение убытков</span>
+      </div>
+      <p class="case-summary-preview">Ручная сборка отчёта из трёх систем занимала часы и содержала ошибки → теперь минуты. Отклонения в ресурсах видны до конца квартала, а не постфактум.</p>
+      <div class="case-summary-metrics">
+        <div class="mini-metric"><span class="num">−95%+</span><span class="label">время отчёта</span></div>
+        <div class="mini-metric"><span class="num">−100%</span><span class="label">ошибки</span></div>
+        <div class="mini-metric"><span class="num">проактивно</span><span class="label">контроль ресурсов</span></div>
+      </div>
+      <span class="expand-hint"><span class="hint-open">Развернуть кейс ▾</span><span class="hint-close">Свернуть кейс ▴</span></span>
+    </summary>
     <div class="case-body">
       <div class="section-title">Проблема</div>
       <p>Руководитель планирования вручную сводил данные из трёх систем: финансового плана, факта и ёмкости команд. Отчёт содержал ошибки, при любом изменении переделывался заново, данные не успевали влиять на решения внутри квартала.</p>
@@ -265,14 +314,23 @@
         💡 Ключевой эффект: решения по переброске ресурсов теперь принимаются на актуальных данных внутри квартала — до того, как простой станет убытком.
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- ===== CASE 3: RISK ===== -->
-  <div class="case-card" id="case-risk">
-    <div class="case-header">
-      <h2>Мониторинг исполнения обязательств перед заказчиком</h2>
-      <span class="value-badge badge-risk">🛡 Снижение рисков</span>
-    </div>
+  <details class="case-card" id="case-risk">
+    <summary>
+      <div class="case-summary-header">
+        <h2>Мониторинг исполнения обязательств перед заказчиком</h2>
+        <span class="value-badge badge-risk">🛡 Снижение рисков</span>
+      </div>
+      <p class="case-summary-preview">Ручной контроль десятков тикетов и неожиданные эскалации → контроль только отклонений. Эскалации снизились на 90%+.</p>
+      <div class="case-summary-metrics">
+        <div class="mini-metric"><span class="num">−80%+</span><span class="label">ручной контроль</span></div>
+        <div class="mini-metric"><span class="num">−90%+</span><span class="label">эскалации</span></div>
+        <div class="mini-metric"><span class="num">рост</span><span class="label">доверие заказчика</span></div>
+      </div>
+      <span class="expand-hint"><span class="hint-open">Развернуть кейс ▾</span><span class="hint-close">Свернуть кейс ▴</span></span>
+    </summary>
     <div class="case-body">
       <div class="section-title">Проблема</div>
       <p>Значительное количество одновременно открытых тикетов на большое число исполнителей. Руководитель проекта тратил существенное время на ручной контроль и поиск зависших задач. Эскалации от заказчика возникали неожиданно.</p>
@@ -313,14 +371,23 @@
         💡 Ключевой эффект: рост доверия заказчика и снижение эскалаций на уровень выше.
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- ===== CASE 4: FLOW ===== -->
-  <div class="case-card" id="case-flow">
-    <div class="case-header">
-      <h2>Редизайн процесса согласования изменений в планировании</h2>
-      <span class="value-badge badge-flow">🔄 Устранение блокировок</span>
-    </div>
+  <details class="case-card" id="case-flow">
+    <summary>
+      <div class="case-summary-header">
+        <h2>Редизайн процесса согласования изменений в планировании</h2>
+        <span class="value-badge badge-flow">🔄 Устранение блокировок</span>
+      </div>
+      <p class="case-summary-preview">Изменения ждали заседания комитета и дублировались в двух системах → теперь вносятся напрямую. Комитет из «тормоза» стал «эскалационным каналом».</p>
+      <div class="case-summary-metrics">
+        <div class="mini-metric"><span class="num">−80%+</span><span class="label">время согласования</span></div>
+        <div class="mini-metric"><span class="num">1 система</span><span class="label">вместо двух</span></div>
+        <div class="mini-metric"><span class="num">без ожидания</span><span class="label">доставка работ</span></div>
+      </div>
+      <span class="expand-hint"><span class="hint-open">Развернуть кейс ▾</span><span class="hint-close">Свернуть кейс ▴</span></span>
+    </summary>
     <div class="case-body">
       <div class="section-title">Проблема</div>
       <p>Изменения в оценках работ проходили через согласующий комитет: длительное ожидание, дублирование данных в разных системах, перегрузы команд выявлялись с опозданием. Подавляющее большинство заявок получало одобрение, что обесценивало процесс.</p>
@@ -363,47 +430,61 @@
         💡 Ключевой эффект: согласующий орган превратился из «тормоза» в «эскалационный канал».
       </div>
     </div>
-  </div>
+  </details>
 
-  <!-- ===== METHODOLOGY ===== -->
+  <!-- ===== METHODOLOGY (расширенная) ===== -->
   <div class="section-head">
     <h2>Как я работаю</h2>
-    <p>Методология, проверенная на 4 внедрениях</p>
+    <p>Полный цикл: от первого контакта до сдачи работ. Юридические этапы встроены в процесс.</p>
   </div>
   <div class="method-grid">
-    <div class="method-step">
+    <div class="method-step legal">
       <div class="method-num">01</div>
+      <div>
+        <h3>Знакомство и NDA</h3>
+        <p>Первичный созвон (30-60 минут): описываете боль, я оцениваю, решаема ли она. Подписываем NDA до обмена деталями.</p>
+      </div>
+    </div>
+    <div class="method-step">
+      <div class="method-num">02</div>
       <div>
         <h3>Диагностика</h3>
         <p>Наблюдаю процесс, выявляю узкие места и потери. Фиксирую, сколько времени уходит на рутину и где возникают ошибки.</p>
       </div>
     </div>
+    <div class="method-step legal">
+      <div class="method-num">03</div>
+      <div>
+        <h3>Договор и ТЗ</h3>
+        <p>Договор (ГПХ / ИП / ООО — на выбор). ТЗ пишу сам на основе диагностики, вы утверждаете. Если есть своё ТЗ — работаю по нему. Предоплата 30-50%.</p>
+      </div>
+    </div>
     <div class="method-step">
-      <div class="method-num">02</div>
+      <div class="method-num">04</div>
       <div>
         <h3>Быстрый пилот</h3>
         <p>Делаю работающее решение в короткий срок — без привлечения команд разработки и месяцев согласований. Вы получаете результат, а не процесс.</p>
       </div>
     </div>
     <div class="method-step">
-      <div class="method-num">03</div>
+      <div class="method-num">05</div>
       <div>
         <h3>Доказательство ценности</h3>
         <p>Демонстрирую результат на реальных данных: показываю конкретных кандидатов к исключению, конкретные отклонения, конкретную экономию.</p>
       </div>
     </div>
     <div class="method-step">
-      <div class="method-num">04</div>
+      <div class="method-num">06</div>
       <div>
         <h3>Преодоление сопротивления</h3>
         <p>Собираю поддержку лидеров, готовлю аналитику потерь, при необходимости подключаю вышестоящее руководство. Факты вместо уговоров.</p>
       </div>
     </div>
-    <div class="method-step">
-      <div class="method-num">05</div>
+    <div class="method-step legal">
+      <div class="method-num">07</div>
       <div>
-        <h3>Закрепление</h3>
-        <p>Документация, обучение пользователей, передача в эксплуатацию. Решение не «застревает» на мне — им может пользоваться любой.</p>
+        <h3>Закрепление и сдача</h3>
+        <p>Документация, обучение пользователей, подписание акта. Гарантийная поддержка 2-4 недели. Решение не «застревает» на мне.</p>
       </div>
     </div>
   </div>
@@ -457,6 +538,46 @@
     </div>
   </div>
 
+  <!-- ===== LEGAL GUARANTEES ===== -->
+  <div class="section-head">
+    <h2>Юридические и технические гарантии</h2>
+    <p>Как я работаю с безопасностью, авторскими правами и документами</p>
+  </div>
+  <div class="legal-grid">
+    <div class="legal-card">
+      <div class="icon">🔐</div>
+      <h3>Информационная безопасность</h3>
+      <ul>
+        <li>Решение разворачивается <strong>в вашем контуре</strong> — внешний доступ не требуется</li>
+        <li>Исходный код передаётся вашей ИБ-службе на <strong>аудит перед запуском</strong></li>
+        <li>Интеграция только через API <strong>от имени конкретного сотрудника</strong>, не системного аккаунта</li>
+        <li><strong>Минимальные привилегии:</strong> чтение по умолчанию, запись только при необходимости</li>
+        <li><strong>Логирование всех действий</strong> для последующего аудита</li>
+      </ul>
+    </div>
+    <div class="legal-card">
+      <div class="icon">©️</div>
+      <h3>Авторские права</h3>
+      <ul>
+        <li>Весь код пишется <strong>с нуля под ваши системы</strong> — фрагменты с прошлых проектов не используются</li>
+        <li>Исключительные права на результат <strong>отчуждаются вам</strong> по договору</li>
+        <li>Готов предоставить <strong>гарантийное письмо</strong> об отсутствии использования служебных наработок</li>
+        <li>В договоре — пункт об <strong>оригинальности разработки</strong> и ответственности при претензиях третьих лиц</li>
+      </ul>
+    </div>
+    <div class="legal-card">
+      <div class="icon">📄</div>
+      <h3>Договор и документы</h3>
+      <ul>
+        <li>Формат: <strong>ГПХ / ИП / ООО</strong> — на выбор заказчика</li>
+        <li><strong>NDA</strong> — ваш шаблон или мой, обсуждаемо</li>
+        <li><strong>ТЗ фиксируется письменно</strong> до старта работ</li>
+        <li>По завершении — <strong>акт выполненных работ</strong> и полная передача кода + документации</li>
+        <li><strong>Гарантийная поддержка 2-4 недели</strong> после сдачи</li>
+      </ul>
+    </div>
+  </div>
+
   <!-- ===== REASONS ===== -->
   <div class="section-head">
     <h2>Почему стоит работать со мной</h2>
@@ -490,10 +611,67 @@
     </div>
     <div class="reason-card">
       <div class="icon">🔒</div>
-      <h3>Работаю в рамках ограничений</h3>
-      <p>Не нагружаю системы, обхожусь без ИБ-согласований там, где это возможно. Безопасно и легковесно.</p>
+      <h3>Безопасность по умолчанию</h3>
+      <p>Готовлю решения к прохождению вашего аудита ИБ: минимальные привилегии, логирование, работа в вашем контуре.</p>
     </div>
   </div>
+
+  <!-- ===== FAQ ===== -->
+  <div class="section-head">
+    <h2>Часто задаваемые вопросы</h2>
+    <p>Ответы на вопросы, которые обычно задают заказчики до старта</p>
+  </div>
+
+  <details class="faq-item">
+    <summary>Как вы интегрируетесь с нашими системами без прямого доступа?</summary>
+    <div class="faq-answer">
+      <p>Работаю <strong>внутри вашего периметра безопасности</strong>, а не снаружи:</p>
+      <ul>
+        <li>Скрипт разворачивается на вашем сервере или в вашем контуре — внешний доступ не нужен</li>
+        <li>Интеграция через публичные API с авторизацией от имени конкретного сотрудника (его токен, его права)</li>
+        <li>Передаю исходный код и описание работы вашей ИБ-службе на ревью до запуска</li>
+        <li>По умолчанию — только чтение данных; запись только если это требуется по задаче и согласовано</li>
+        <li>Все действия логируются для последующего аудита</li>
+      </ul>
+      <p>Готов пройти ваш стандартный onboarding для подрядчиков и подписать необходимые соглашения до начала работ.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Используются ли наработки с прошлого места работы?</summary>
+    <div class="faq-answer">
+      <p><strong>Конкретный код — нет.</strong> В прошлой компании решения создавались в рамках трудового договора, и исключительные права на них принадлежат работодателю. Я не могу и не буду передавать этот код третьим лицам.</p>
+      <p>Что я использую и что принадлежит мне:</p>
+      <ul>
+        <li>Методология и подходы к решению типовых задач управления</li>
+        <li>Публичные инструменты: Python, pandas, openpyxl, REST API</li>
+        <li>Опыт и понимание болей в планировании и контроле разработки</li>
+      </ul>
+      <p>Для вас всё пишется с нуля под ваши системы и данные. В договоре — пункт об оригинальности разработки и ответственности при подтверждении претензий третьих лиц. По запросу предоставляю гарантийное письмо.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Как выглядит процесс от первого звонка до сдачи работ?</summary>
+    <div class="faq-answer">
+      <p><strong>1. Первичный контакт (1-2 дня):</strong> созвон, описание боли, предварительная оценка решаемости.</p>
+      <p><strong>2. Оформление (3-7 дней):</strong> NDA, договор, согласование ТЗ, предоплата 30-50%.</p>
+      <p><strong>3. Погружение и прототип (1-2 недели):</strong> доступ к системам через ваш контур, прототип, демо на реальных данных.</p>
+      <p><strong>4. Разработка и внедрение (2-4 недели):</strong> реализация, прохождение ИБ-аудита, документация, обучение пользователей.</p>
+      <p><strong>5. Сдача:</strong> акт выполненных работ, гарантийная поддержка 2-4 недели.</p>
+      <p><strong>Кто пишет ТЗ:</strong> по умолчанию я, на основе диагностики. Если у вас есть свои аналитики и свой процесс — работаю в связке или по готовому ТЗ.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Готовы ли к сложным проектам с множеством систем и стейкхолдеров?</summary>
+    <div class="faq-answer">
+      <p>Да, это подтверждено опытом. В последнем проекте я работал с 4 разными системами и 5+ типами стейкхолдеров (тимлиды, архитекторы, руководители проектов, PMO, согласующий комитет, топ-менеджмент разработки).</p>
+      <p><strong>Работа с несколькими системами:</strong> единая точка интеграции со слоем адаптеров, постепенное подключение от одной системы к нескольким, независимость от падения одного источника.</p>
+      <p><strong>Работа с несколькими стейкхолдерами:</strong> карта стейкхолдеров на старте (кто решает, кто блокирует, кто влияет), индивидуальные встречи с ключевыми фигурами до общего запуска, подключение высокого уровня при блокировках.</p>
+      <p><strong>Что нужно от вас:</strong> один контактный спонсор проекта для эскалаций, доступ к системам и стейкхолдерам, участие в ключевых точках решений. Формат: еженедельный статус, прозрачный бэклог, демо каждые 1-2 недели.</p>
+    </div>
+  </details>
 
   <!-- ===== SKILLS ===== -->
   <div class="section-head">
@@ -525,7 +703,7 @@
   <!-- ===== CTA ===== -->
   <div class="cta-card">
     <h2>Хотите обсудить похожую задачу?</h2>
-    <p>Напишите — разберём вашу боль и прикинем, как её закрыть с минимальными затратами</p>
+    <p>Напишите — разберём вашу боль и прикинем, как её закрыть с минимальными затратами. Первичная консультация бесплатна.</p>
     <a class="cta-btn" href="https://t.me/dmitrytkach">Написать в Telegram</a>
   </div>
 
@@ -535,5 +713,15 @@
   </div>
 
 </div>
+
+<script>
+// Автораскрытие кейса при клике на чип типа ценности
+document.querySelectorAll('.value-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target && target.tagName === 'DETAILS'){ target.open = true; }
+  });
+});
+</script>
 </body>
 </html>
