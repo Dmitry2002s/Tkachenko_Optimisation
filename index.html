@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дмитрий — автоматизация управления и оптимизация процессов</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6c757d;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --orange: #ea580c;
+    --border: #e5e7eb;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.04);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height:1.6; }
+  .container { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+
+  /* Header */
+  .hero { text-align:center; padding:48px 20px 32px; }
+  .hero h1 { font-size:2rem; margin-bottom:8px; }
+  .hero .subtitle { font-size:1.1rem; color:var(--muted); margin-bottom:20px; }
+  .hero-stats { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .hero-stat { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 28px; text-align:center; }
+  .hero-stat .num { font-size:1.6rem; font-weight:700; color:var(--accent); }
+  .hero-stat .label { font-size:.82rem; color:var(--muted); }
+
+  /* Cards */
+  .case-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:32px; overflow:hidden; }
+  .case-header { padding:24px 28px 16px; border-bottom:1px solid var(--border); }
+  .case-header h2 { font-size:1.35rem; margin-bottom:4px; }
+  .case-header .tag { display:inline-block; font-size:.75rem; font-weight:600; padding:3px 10px; border-radius:20px; margin-right:6px; }
+  .tag-tech { background:var(--accent-light); color:var(--accent); }
+  .tag-process { background:#fef3c7; color:#92400e; }
+  .tag-monitoring { background:var(--green-light); color:var(--green); }
+  .case-body { padding:24px 28px; }
+
+  /* Sections inside card */
+  .section-title { font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:10px; margin-top:20px; }
+  .section-title:first-child { margin-top:0; }
+
+  /* Metrics table */
+  table.metrics { width:100%; border-collapse:collapse; font-size:.92rem; margin-bottom:8px; }
+  table.metrics th, table.metrics td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--border); }
+  table.metrics th { background:#f1f5f9; font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  table.metrics td:last-child { font-weight:700; color:var(--green); white-space:nowrap; }
+  table.metrics tr:last-child td { border-bottom:none; }
+
+  /* AS-IS / TO-BE diagrams side by side */
+  .diagrams { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+  @media (max-width:700px){ .diagrams { grid-template-columns:1fr; } }
+  .diagram-box { border-radius:var(--radius); padding:16px 18px; font-size:.88rem; }
+  .diagram-box.as-is { background:var(--red-light); border:1px solid #fecaca; }
+  .diagram-box.to-be { background:var(--green-light); border:1px solid #bbf7d0; }
+  .diagram-box h4 { font-size:.9rem; margin-bottom:10px; }
+  .diagram-box.as-is h4 { color:var(--red); }
+  .diagram-box.to-be h4 { color:var(--green); }
+  .diagram-box ol { padding-left:18px; }
+  .diagram-box li { margin-bottom:6px; }
+  .diagram-box .time-badge { display:inline-block; margin-top:10px; font-size:.8rem; font-weight:700; padding:3px 10px; border-radius:6px; }
+  .as-is .time-badge { background:var(--red); color:#fff; }
+  .to-be .time-badge { background:var(--green); color:#fff; }
+
+  /* Bar charts */
+  .bar-chart { margin-top:12px; }
+  .bar-row { display:flex; align-items:center; margin-bottom:10px; gap:10px; }
+  .bar-label { width:70px; font-size:.82rem; font-weight:600; text-align:right; flex-shrink:0; }
+  .bar-track { flex:1; height:26px; background:#e5e7eb; border-radius:6px; overflow:hidden; position:relative; }
+  .bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:.75rem; font-weight:700; color:#fff; transition:width .6s ease; }
+  .bar-fill.red { background:var(--red); }
+  .bar-fill.green { background:var(--green); }
+  .bar-fill.blue { background:var(--accent); }
+  .savings-line { font-size:.85rem; font-weight:600; color:var(--green); margin-top:6px; }
+
+  /* Quote */
+  .quote { background:#f1f5f9; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:14px 18px; margin-top:16px; font-style:italic; font-size:.9rem; }
+  .quote .author { display:block; margin-top:6px; font-style:normal; font-weight:600; font-size:.8rem; color:var(--muted); }
+
+  /* Summary */
+  .summary-card { background:linear-gradient(135deg, #1e3a5f, #2563eb); color:#fff; border-radius:var(--radius); padding:32px 28px; margin-bottom:32px; }
+  .summary-card h2 { font-size:1.4rem; margin-bottom:16px; }
+  .summary-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:14px; margin-bottom:20px; }
+  .summary-item { background:rgba(255,255,255,.12); border-radius:10px; padding:16px; text-align:center; }
+  .summary-item .num { font-size:1.5rem; font-weight:700; }
+  .summary-item .label { font-size:.8rem; opacity:.85; }
+  .summary-total { text-align:center; font-size:1.1rem; }
+  .summary-total strong { font-size:1.5rem; }
+
+  /* Skills & Contacts */
+  .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+  .skill-tag { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:6px 16px; font-size:.85rem; font-weight:500; box-shadow:var(--shadow); }
+  .contacts { text-align:center; padding:20px 0 0; }
+  .contacts a { color:var(--accent); text-decoration:none; font-weight:600; margin:0 12px; }
+  .contacts a:hover { text-decoration:underline; }
+
+  .why-block { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 28px; margin-bottom:32px; }
+  .why-block h2 { font-size:1.2rem; margin-bottom:12px; }
+  .why-block ul { padding-left:20px; }
+  .why-block li { margin-bottom:8px; font-size:.95rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Дмитрий — автоматизация управления и оптимизация процессов</h1>
+    <p class="subtitle">Убираю ручную рутину из планирования, контроля и отчётности</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">400+</div><div class="label">человек в разработке</div></div>
+      <div class="hero-stat"><div class="num">20</div><div class="label">команд</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="label">внедрённых решения</div></div>
+      <div class="hero-stat"><div class="num">~450 ч</div><div class="label">экономия / квартал</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== CASE 1 ==================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <h2>Кейс 1. Task Extractor — единая картина приоритетов</h2>
+      <span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira API</span><span class="tag tag-process">Планирование</span>
+    </div>
+    <div class="case-body">
+      <div class="section-title">Проблема</div>
+      <p>20 тимлидов + руководители вручную собирали задачи из Jira, сверяли приоритеты, искали «доноров» при перегрузе. Планирование становилось <strong>основной задачей недели</strong>.</p>
+
+      <div class="section-title">Результат в числах</div>
+      <table class="metrics">
+        <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Экономия</th></tr>
+        <tr><td>Планирование квартала (20 тимлидов)</td><td>~12 ч × 20 = 240 ч</td><td>~1 ч × 20 = 20 ч</td><td>−220 ч</td></tr>
+        <tr><td>Руководители / РП</td><td>~40 ч × 3 = 120 ч</td><td>~4 ч × 3 = 12 ч</td><td>−108 ч</td></tr>
+        <tr><td>Поиск «донора» при перегрузе</td><td>Часы прокликивания</td><td>Секунды</td><td>—</td></tr>
+        <tr><td>Ошибки приоритизации</td><td>Множество корректировок</td><td>Кратное снижение</td><td>—</td></tr>
+      </table>
+
+      <div class="section-title">Процесс: до и после</div>
+      <div class="diagrams">
+        <div class="diagram-box as-is">
+          <h4>❌ AS-IS</h4>
+          <ol>
+            <li>Dev Lead вручную приносит задачи</li>
+            <li>Задачи кладутся в Backlog «для примерки»</li>
+            <li>Обнаружен перегруз команды</li>
+            <li>Ручное прокликивание списка, проверка приоритетов</li>
+            <li>Выкидывание задач вслепую</li>
+            <li>Повтор для каждой перегруженной команды</li>
+          </ol>
+          <span class="time-badge">~40 часов на цикл</span>
+        </div>
+        <div class="diagram-box to-be">
+          <h4>✅ TO-BE</h4>
+          <ol>
+            <li>Владельцы задают веса и сроки</li>
+            <li><strong>Один клик</strong> → скрипт выгружает всё в Excel</li>
+            <li>Обнаружен перегруз</li>
+            <li>Открывает отчёт — задачи уже отсортированы</li>
+            <li>Удаляет ровно столько задач с конца списка</li>
+            <li>Повтор при необходимости</li>
+          </ol>
+          <span class="time-badge">~2 часа на цикл</span>
+        </div>
+      </div>
+
+      <div class="section-title">Визуализация экономии</div>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">360 ч</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:9%">32 ч</div></div></div>
+      </div>
+      <div class="savings-line">Экономия: ~330 часов на одно квартальное планирование</div>
+
+      <div class="quote">
+        «Раньше планирование реально становилось основной задачей недели. Кратно повысилось качество, ошибок стало гораздо меньше»
+        <span class="author">— Руководитель проекта</span>
+      </div>
+      <div class="quote">
+        «При поиске донора приходилось долго ждать, пока прогрузятся системы. Теперь всё в плоском списке»
+        <span class="author">— Team Lead</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CASE 2 ==================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <h2>Кейс 2. Financial Reports — отчёт «план / факт / ёмкость»</h2>
+      <span class="tag tag-tech">Python</span><span class="tag tag-tech">REST API</span><span class="tag tag-tech">pandas</span>
+    </div>
+    <div class="case-body">
+      <div class="section-title">Проблема</div>
+      <p>Руководитель планирования вручную сводил данные из <strong>трёх систем</strong> (FinPlan, Power BI, Capacity). Отчёт содержал ошибки, устаревал, при любом изменении переделывался заново.</p>
+
+      <div class="section-title">Результат в числах</div>
+      <table class="metrics">
+        <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Экономия</th></tr>
+        <tr><td>Формирование отчёта</td><td>3–4 часа</td><td>~10 минут</td><td>−95%</td></tr>
+        <tr><td>Время в квартал (8 запусков)</td><td>~28 ч</td><td>~1,5 ч</td><td>−26 ч</td></tr>
+        <tr><td>Ошибки человеческого фактора</td><td>Регулярно</td><td>Исключены</td><td>—</td></tr>
+        <tr><td>Обнаружение недодачи ресурсов</td><td>Постфактум</td><td>До окончания квартала</td><td>—</td></tr>
+      </table>
+
+      <div class="section-title">Процесс: до и после</div>
+      <div class="diagrams">
+        <div class="diagram-box as-is">
+          <h4>❌ AS-IS</h4>
+          <ol>
+            <li>Выгрузка FinPlan Excel</li>
+            <li>Выгрузка Power BI Excel</li>
+            <li><strong>Вручную</strong> пересчитывает ёмкость из Capacity</li>
+            <li>Сводит данные вручную в Excel</li>
+            <li>Итоговый отчёт через часы</li>
+          </ol>
+          <span class="time-badge">~4 часа, ошибки</span>
+        </div>
+        <div class="diagram-box to-be">
+          <h4>✅ TO-BE</h4>
+          <ol>
+            <li>Пользователь запускает скрипт</li>
+            <li>Автозагрузка FinPlan + Power BI</li>
+            <li><strong>REST API</strong> забирает Capacity</li>
+            <li>Автоматическое сведение и расчёт</li>
+            <li>Отчёт за минуты → анализ отклонений</li>
+          </ol>
+          <span class="time-badge">~10 минут, без ошибок</span>
+        </div>
+      </div>
+
+      <div class="section-title">Визуализация экономии</div>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">28 ч</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:5%">1,5 ч</div></div></div>
+      </div>
+      <div class="savings-line">Экономия: ~26 часов/квартал + решения на актуальных данных</div>
+    </div>
+  </div>
+
+  <!-- ==================== CASE 3 ==================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <h2>Кейс 3. Compliance Monitor — контроль обязательств перед заказчиком</h2>
+      <span class="tag tag-monitoring">Мониторинг</span><span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira Structure</span>
+    </div>
+    <div class="case-body">
+      <div class="section-title">Проблема</div>
+      <p>Десятки открытых тикетов на большое число исполнителей. РП тратил <strong>4–6 часов в неделю</strong> на пингование и поиск зависших тикетов. Эскалации от заказчика возникали неожиданно.</p>
+
+      <div class="section-title">Результат в числах</div>
+      <table class="metrics">
+        <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Экономия</th></tr>
+        <tr><td>Контроль тикетов РП</td><td>4–6 ч/нед × 12 = ~60 ч</td><td>1–2 ч/нед × 12 = ~18 ч</td><td>−42 ч</td></tr>
+        <tr><td>Эскалации от заказчика</td><td>Неожиданные</td><td>Снижение</td><td>—</td></tr>
+        <tr><td>Видимость «зависших» тикетов</td><td>Ручной поиск</td><td>Автоматическая фиксация</td><td>—</td></tr>
+      </table>
+
+      <div class="section-title">Процесс: до и после</div>
+      <div class="diagrams">
+        <div class="diagram-box as-is">
+          <h4>❌ AS-IS</h4>
+          <ol>
+            <li>РП вручную просматривает все тикеты</li>
+            <li>Пингует каждого исполнителя</li>
+            <li>Ищет «зависшие» вслепую</li>
+            <li>Эскалация = сюрприз</li>
+          </ol>
+          <span class="time-badge">~5 ч/нед</span>
+        </div>
+        <div class="diagram-box to-be">
+          <h4>✅ TO-BE</h4>
+          <ol>
+            <li>Скрипт делает слепок статусов по расписанию</li>
+            <li>Исполнитель оставляет комментарий с контрольной точкой</li>
+            <li>Менеджер видит <strong>только отклонения</strong></li>
+            <li>Отклонение видно до эскалации</li>
+          </ol>
+          <span class="time-badge">~1,5 ч/нед</span>
+        </div>
+      </div>
+
+      <div class="section-title">Визуализация экономии</div>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">60 ч</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:30%">18 ч</div></div></div>
+      </div>
+      <div class="savings-line">Экономия: ~42 часа/квартал + снижение эскалаций</div>
+    </div>
+  </div>
+
+  <!-- ==================== CASE 4 ==================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <h2>Кейс 4. Редизайн релизного комитета</h2>
+      <span class="tag tag-process">Процесс</span><span class="tag tag-process">Управление изменениями</span>
+    </div>
+    <div class="case-body">
+      <div class="section-title">Проблема</div>
+      <p>Любое изменение оценок шло через комитет: <strong>несколько дней ожидания</strong>, дублирование в Confluence, перегрузы выявлялись с опозданием. Подавляющее большинство заявок — одобрение.</p>
+
+      <div class="section-title">Результат в числах</div>
+      <table class="metrics">
+        <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Экономия</th></tr>
+        <tr><td>Время согласования</td><td>Несколько дней</td><td>Часы</td><td>−80%</td></tr>
+        <tr><td>Ручная работа РК</td><td>4–6 ч/нед × 12 = ~60 ч</td><td>~0,5 ч/нед × 12 = ~6 ч</td><td>−54 ч</td></tr>
+        <tr><td>Дублирование данных</td><td>Confluence + Jira</td><td>Только Jira</td><td>Устранено</td></tr>
+        <tr><td>Скорость доставки срочных фич</td><td>Блокировка комитетом</td><td>Без блокировки</td><td>—</td></tr>
+      </table>
+
+      <div class="section-title">Процесс: до и после</div>
+      <div class="diagrams">
+        <div class="diagram-box as-is">
+          <h4>❌ AS-IS</h4>
+          <ol>
+            <li>Инициатор создаёт заявку в Confluence</li>
+            <li>Ожидание в очереди РК (несколько дней)</li>
+            <li>Рассмотрение → чаще всего «одобрить»</li>
+            <li>Внесение вручную в оценки (Jira)</li>
+            <li>При отказе → доработка → повтор</li>
+          </ol>
+          <span class="time-badge">~5 дней, дублирование</span>
+        </div>
+        <div class="diagram-box to-be">
+          <h4>✅ TO-BE</h4>
+          <ol>
+            <li>Вносит изменение <strong>напрямую в Jira</strong></li>
+            <li>Дашборд: перегруз в норме? → принято</li>
+            <li>Перегруз? → РК связывается с командой</li>
+            <li>Совместное решение: донор / фиксация рисков</li>
+            <li>Исключения: переприоритизация без блокировки</li>
+          </ol>
+          <span class="time-badge">Часы, один источник правды</span>
+        </div>
+      </div>
+
+      <div class="section-title">Визуализация экономии</div>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">60 ч</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:10%">6 ч</div></div></div>
+      </div>
+      <div class="savings-line">Экономия: ~54 часа/квартал + разблокировка доставки</div>
+    </div>
+  </div>
+
+  <!-- ==================== SUMMARY ==================== -->
+  <div class="summary-card">
+    <h2>Суммарный эффект</h2>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="num">~330 ч</div><div class="label">Task Extractor</div></div>
+      <div class="summary-item"><div class="num">~26 ч</div><div class="label">Financial Reports</div></div>
+      <div class="summary-item"><div class="num">~42 ч</div><div class="label">Compliance Monitor</div></div>
+      <div class="summary-item"><div class="num">~54 ч</div><div class="label">Release Committee</div></div>
+    </div>
+    <div class="summary-total">
+      Итого: <strong>~450 часов / квартал</strong> ≈ 56 человеко-дней ≈ <strong>1 100 000 ₽ / квартал</strong>
+    </div>
+  </div>
+
+  <!-- ==================== WHY ==================== -->
+  <div class="why-block">
+    <h2>Почему это работает</h2>
+    <ul>
+      <li><strong>Минимум ресурсов.</strong> Каждый инструмент написан одним человеком без привлечения отдельных команд разработки.</li>
+      <li><strong>Быстрый ROI.</strong> Экономия начинается с первого цикла использования.</li>
+      <li><strong>В промышленной эксплуатации.</strong> Все решения работают, есть документация и обученные пользователи.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SKILLS ==================== -->
+  <div class="section-title" style="margin-bottom:10px;">Стек</div>
+  <div class="skills-row">
+    <span class="skill-tag">Python (pandas, openpyxl, requests)</span>
+    <span class="skill-tag">REST API</span>
+    <span class="skill-tag">Jira API</span>
+    <span class="skill-tag">BPMN / UML</span>
+  </div>
+
+  <!-- ==================== CONTACTS ==================== -->
+  <div class="contacts">
+    <a href="https://t.me/dmitrytkach">Telegram: @dmitrytkach</a>
+    <a href="https://www.linkedin.com/in/dmitrytkachenkospbu/">LinkedIn</a>
+  </div>
+
+</div>
+</body>
+</html>
