@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Дмитрий — автоматизация управления и оптимизация процессов</title>
+<title>Дмитрий — системный аналитик | оптимизация процессов</title>
 <style>
   :root {
     --bg: #f8f9fa; --card: #ffffff; --text: #1a1a2e; --muted: #6c757d;
@@ -74,8 +74,7 @@
   .summary-item { background:rgba(255,255,255,.12); border-radius:10px; padding:16px; text-align:center; }
   .summary-item .num { font-size:1.5rem; font-weight:700; }
   .summary-item .label { font-size:.8rem; opacity:.85; }
-  .summary-total { text-align:center; font-size:1.1rem; }
-  .summary-total strong { font-size:1.4rem; }
+  .summary-total { text-align:center; font-size:1.05rem; }
 
   .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
   .skill-tag { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:6px 16px; font-size:.85rem; font-weight:500; box-shadow:var(--shadow); }
@@ -86,8 +85,6 @@
   .why-block h2 { font-size:1.2rem; margin-bottom:12px; }
   .why-block ul { padding-left:20px; }
   .why-block li { margin-bottom:8px; font-size:.95rem; }
-
-  .note { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 16px; font-size:.85rem; color:#92400e; margin-top:10px; }
 </style>
 </head>
 <body>
@@ -95,32 +92,32 @@
 
   <!-- HERO -->
   <div class="hero">
-    <h1>Дмитрий — автоматизация управления и оптимизация процессов</h1>
-    <p class="subtitle">Убираю ручную рутину, предотвращаю простои команд и высвобождаю ресурс для управления</p>
+    <h1>Дмитрий — системный аналитик</h1>
+    <p class="subtitle">Оптимизация процессов управления, планирования и контроля в крупной IT-компании</p>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="num">20</div><div class="label">команд в периметре</div></div>
-      <div class="hero-stat"><div class="num">~2 000 ч</div><div class="label">прямая экономия / кв.</div></div>
-      <div class="hero-stat"><div class="num">~2 300 ч</div><div class="label">предотвращённые простои</div></div>
-      <div class="hero-stat"><div class="num">до 40 FTE</div><div class="label">PM переведены с рутины</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="label">внедрённых решения</div></div>
+      <div class="hero-stat"><div class="num">~95%</div><div class="label">снижение ручной рутины</div></div>
+      <div class="hero-stat"><div class="num">~90%</div><div class="label">снижение эскалаций</div></div>
+      <div class="hero-stat"><div class="num">1-2 FTE</div><div class="label">высвобождение на проект</div></div>
     </div>
   </div>
 
   <!-- ==================== CASE 1 ==================== -->
   <div class="case-card">
     <div class="case-header">
-      <h2>Кейс 1. Task Extractor — единая картина приоритетов</h2>
+      <h2>Кейс 1. Автоматизация приоритизации задач при планировании</h2>
       <span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira API</span><span class="tag tag-process">Планирование</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
-      <p>20 тимлидов тратили до 2 дней на планирование + утверждающие встречи и отработку возражений. 4-5 руководителей проекта тратили по 3-4 часа каждый. Корректировки внутри квартала требовали ручного поиска «донора» при перегрузе.</p>
+      <p>Тимлиды и руководители тратили значительное время на планирование. Из-за отсутствия единой картины по всем задачам допускались ошибки приоритизации, приводившие к множественным корректировкам.</p>
 
       <div class="section-title">Результат в числах</div>
       <table class="metrics">
-        <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Экономия</th></tr>
-        <tr><td>Время тимлида на цикл планирования</td><td>1-2 дня + встречи (~16 ч)</td><td>30-40 минут</td><td>−96%</td></tr>
-        <tr><td>Время руководителей проекта (4-5 чел.)</td><td>3-4 часа каждый</td><td>Минимально</td><td>−80%</td></tr>
-        <tr><td>Итого за квартал (план + корректировки)</td><td>~1 400 ч</td><td>~100 ч</td><td>−1 300 ч</td></tr>
+        <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Эффект</th></tr>
+        <tr><td>Время на сборку и приоритизацию задач</td><td>Часы на участника</td><td>Десятки минут</td><td>−95%</td></tr>
+        <tr><td>Ошибки приоритизации</td><td>Высокие, каскад корректировок</td><td>Алгоритмически низкие</td><td>Кратное снижение</td></tr>
+        <tr><td>Поиск задач для перераспределения нагрузки</td><td>Ручной перебор в системе</td><td>Готовый отсортированный список</td><td>Секунды вместо часов</td></tr>
       </table>
 
       <div class="section-title">Процесс: до и после</div>
@@ -128,43 +125,39 @@
         <div class="diagram-box as-is">
           <h4>❌ AS-IS</h4>
           <ol>
-            <li>Dev Lead вручную приносит задачи</li>
-            <li>Задачи кладутся в Backlog «для примерки»</li>
+            <li>Руководители вручную собирают задачи</li>
+            <li>Задачи распределяются по командам «для примерки»</li>
             <li>Обнаружен перегруз команды</li>
-            <li>Ручное прокликивание списка, проверка приоритетов</li>
-            <li>Выкидывание задач вслепую</li>
+            <li>Ручной поиск задач низшего приоритета</li>
+            <li>Исключение задач вслепую</li>
             <li>Повтор для каждой перегруженной команды</li>
           </ol>
-          <span class="time-badge">~16 часов на тимлида</span>
+          <span class="time-badge">Часы на участника</span>
         </div>
         <div class="diagram-box to-be">
           <h4>✅ TO-BE</h4>
           <ol>
-            <li>Владельцы задают веса и сроки</li>
-            <li><strong>Один клик</strong> → скрипт выгружает всё в Excel</li>
-            <li>Обнаружен перегруз</li>
-            <li>Открывает отчёт — задачи уже отсортированы</li>
-            <li>Удаляет ровно столько задач с конца списка</li>
+            <li>Владельцы задают веса и сроки задач</li>
+            <li><strong>Один клик</strong> → автоматическая выгрузка в единую таблицу</li>
+            <li>Обнаружен перегруз команды</li>
+            <li>Задачи уже отсортированы по сквозному приоритету</li>
+            <li>Исключается ровно нужное число задач с конца списка</li>
             <li>Повтор при необходимости</li>
           </ol>
-          <span class="time-badge">30-40 минут на тимлида</span>
+          <span class="time-badge">Десятки минут</span>
         </div>
       </div>
 
-      <div class="section-title">Визуализация экономии (на квартал)</div>
+      <div class="section-title">Визуализация эффекта</div>
       <div class="bar-chart">
-        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">~1 400 ч</div></div></div>
-        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:7%">~100 ч</div></div></div>
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">Ручная сборка + ошибки</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:8%">Автоматизация</div></div></div>
       </div>
-      <div class="savings-line">Экономия: ~1 300 часов/квартал. Высвобождено 1-2 FTE уровня РП с каждого проекта.</div>
+      <div class="savings-line">Экономия позволила выделить ресурс в помощь одному из проектов без ухудшения качества планирования.</div>
 
       <div class="quote">
-        «Раньше планирование реально становилось основной задачей недели. Кратно повысилось качество планирования, ошибок стало гораздо меньше»
-        <span class="author">— Руководитель проекта</span>
-      </div>
-      <div class="quote">
-        «При поиске донора приходилось долго ждать, пока прогрузятся все системы. Теперь всё в плоском списке, картина стала понятнее»
-        <span class="author">— Team Lead</span>
+        «Кроме значительной экономии времени кратно повысилось качество планирования, ошибок стало гораздо меньше»
+        <span class="author">— стейкхолдер проекта</span>
       </div>
     </div>
   </div>
@@ -172,74 +165,74 @@
   <!-- ==================== CASE 2 ==================== -->
   <div class="case-card">
     <div class="case-header">
-      <h2>Кейс 2. Financial Reports — контроль ресурсов «план / факт / ёмкость»</h2>
+      <h2>Кейс 2. Автоматизация отчёта по трудозатратам «план / факт / ёмкость»</h2>
       <span class="tag tag-tech">Python</span><span class="tag tag-tech">REST API</span><span class="tag tag-tech">pandas</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
-      <p>Подготовка отчёта занимала <strong>неделю (40 часов)</strong>. Из-за трудоёмкости делался раз в квартал, данные устаревали. Ошибки распределения ресурсов обнаруживались постфактум — команды простаивали в начале квартала.</p>
+      <p>Руководитель планирования вручную сводил данные из трёх систем: финансового плана, факта и ёмкости команд. Отчёт содержал ошибки, при любом изменении переделывался заново, данные не успевали влиять на решения внутри квартала.</p>
 
       <div class="section-title">Результат в числах</div>
       <table class="metrics">
         <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Эффект</th></tr>
-        <tr><td>Формирование отчёта</td><td>40 часов (неделя)</td><td>~30 минут</td><td>−99%</td></tr>
-        <tr><td>Частота формирования</td><td>1 раз в квартал</td><td>Регулярно</td><td>Полный контроль</td></tr>
-        <tr><td>Простой команд из-за ошибок планирования</td><td>Регулярно</td><td>Предотвращается</td><td>~1 600 ч/кв</td></tr>
+        <tr><td>Время формирования отчёта</td><td>Длительная ручная работа</td><td>Несколько минут</td><td>−95%+</td></tr>
+        <tr><td>Ошибки из-за человеческого фактора</td><td>Регулярно</td><td>Исключены</td><td>−100%</td></tr>
+        <tr><td>Обнаружение отклонений в ресурсах</td><td>Только постфактум</td><td>До окончания квартала</td><td>Проактивно</td></tr>
       </table>
 
       <div class="section-title">Ключевая ценность</div>
-      <p>Автоматизация позволила отслеживать простои команд и предотвращать ошибки планирования <strong>на уровне ресурсов</strong> до начала работ, а не постфактум. Руководитель планирования переключился с ручной сборки данных на анализ отклонений и переброску ресурсов.</p>
+      <p>Автоматизация позволила отслеживать отклонения в распределении ресурсов и предотвращать простои команд на уровне планирования, а не постфактум. Руководитель переключился с ручной сборки данных на анализ и управление.</p>
 
       <div class="section-title">Процесс: до и после</div>
       <div class="diagrams">
         <div class="diagram-box as-is">
           <h4>❌ AS-IS</h4>
           <ol>
-            <li>Выгрузка FinPlan Excel</li>
-            <li>Выгрузка Power BI Excel</li>
-            <li><strong>Вручную</strong> пересчитывает ёмкость из Capacity</li>
-            <li>Сводит данные вручную в Excel (ошибки)</li>
-            <li>Итоговый отчёт через неделю — решения принять уже нельзя</li>
+            <li>Выгрузка финансового плана (таблица)</li>
+            <li>Выгрузка фактических данных (система аналитики)</li>
+            <li><strong>Вручную</strong> пересчитывается ёмкость команд</li>
+            <li>Сведение данных вручную в общий файл</li>
+            <li>Итоговый отчёт через длительное время</li>
           </ol>
-          <span class="time-badge">40 часов, ошибки</span>
+          <span class="time-badge">Часы, ошибки</span>
         </div>
         <div class="diagram-box to-be">
           <h4>✅ TO-BE</h4>
           <ol>
             <li>Пользователь запускает скрипт</li>
-            <li>Автозагрузка FinPlan + Power BI</li>
-            <li><strong>REST API</strong> забирает Capacity</li>
-            <li>Автоматическое сведение и расчёт</li>
-            <li>Отчёт за минуты → выявление простоев → переброска ресурсов</li>
+            <li>Автоматическая выгрузка табличных источников</li>
+            <li><strong>REST API</strong> забирает данные о ёмкости команд</li>
+            <li>Автоматическое сведение и расчёт отклонений</li>
+            <li>Отчёт за минуты → анализ → управленческие решения</li>
           </ol>
-          <span class="time-badge">30 минут, контроль ресурсов</span>
+          <span class="time-badge">Минуты, без ошибок</span>
         </div>
       </div>
 
       <div class="section-title">Визуализация эффекта</div>
       <div class="bar-chart">
-        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">40 ч + простои команд</div></div></div>
-        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:5%">~6 ч (регулярно)</div></div></div>
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">Часы ручной сборки</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:5%">Минуты</div></div></div>
       </div>
-      <div class="savings-line">Предотвращённые простои команд: ~1 600 часов (~1.6 млн ₽) в квартал.</div>
+      <div class="savings-line">Решения по переброске ресурсов теперь принимаются на актуальных данных внутри квартала.</div>
     </div>
   </div>
 
   <!-- ==================== CASE 3 ==================== -->
   <div class="case-card">
     <div class="case-header">
-      <h2>Кейс 3. Compliance Monitor — контроль обязательств перед заказчиком</h2>
-      <span class="tag tag-monitoring">Мониторинг</span><span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira Structure</span>
+      <h2>Кейс 3. Мониторинг исполнения обязательств перед заказчиком</h2>
+      <span class="tag tag-monitoring">Мониторинг</span><span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
-      <p>~200 одновременно открытых тикетов на большое число исполнителей. РП тратил <strong>~10 часов в неделю</strong> на ручной контроль: пингование исполнителей, поиск зависших тикетов. Эскалации от заказчика возникали неожиданно — 5-6 раз в месяц.</p>
+      <p>Значительное количество одновременно открытых тикетов на большое число исполнителей. Руководитель проекта тратил существенное время на ручной контроль и поиск зависших задач. Эскалации от заказчика возникали неожиданно.</p>
 
       <div class="section-title">Результат в числах</div>
       <table class="metrics">
         <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Эффект</th></tr>
-        <tr><td>Ручной контроль тикетов РП</td><td>~10 ч/нед (~120 ч/кв)</td><td>~2 ч/нед (~24 ч/кв)</td><td>−80%</td></tr>
-        <tr><td>Эскалации от заказчика</td><td>5-6 в месяц (15-18/кв)</td><td>0-1 в квартал</td><td>−95%</td></tr>
+        <tr><td>Ручной контроль тикетов</td><td>Существенная доля рабочей недели</td><td>Контроль только отклонений</td><td>−80%+</td></tr>
+        <tr><td>Эскалации от заказчика</td><td>Регулярно</td><td>Единичные случаи</td><td>−90%+</td></tr>
         <tr><td>Динамика закрытых обязательств</td><td>Непрозрачно</td><td>Положительная</td><td>Рост доверия</td></tr>
       </table>
 
@@ -248,55 +241,51 @@
         <div class="diagram-box as-is">
           <h4>❌ AS-IS</h4>
           <ol>
-            <li>РП вручную просматривает ~200 тикетов</li>
+            <li>Руководитель вручную просматривает все тикеты</li>
             <li>Пингует каждого исполнителя</li>
-            <li>Ищет «зависшие» вслепую</li>
+            <li>Ищет зависшие задачи вслепую</li>
             <li>Эскалация от заказчика = сюрприз</li>
           </ol>
-          <span class="time-badge">~10 ч/нед, эскалации</span>
+          <span class="time-badge">Часы в неделю</span>
         </div>
         <div class="diagram-box to-be">
           <h4>✅ TO-BE</h4>
           <ol>
-            <li>Скрипт делает слепок статусов по расписанию</li>
-            <li>Исполнитель оставляет контрольную точку</li>
+            <li>Скрипт делает периодический слепок статусов</li>
+            <li>Исполнители фиксируют контрольные точки</li>
             <li>Менеджер видит <strong>только отклонения</strong></li>
             <li>Проблема закрывается до эскалации</li>
           </ol>
-          <span class="time-badge">~2 ч/нед, без эскалаций</span>
+          <span class="time-badge">Минимальный контроль</span>
         </div>
       </div>
 
-      <div class="section-title">Визуализация экономии</div>
+      <div class="section-title">Визуализация эффекта</div>
       <div class="bar-chart">
-        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">~120 ч/кв</div></div></div>
-        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:20%">~24 ч/кв</div></div></div>
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">Ручной контроль + эскалации</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:15%">Контроль отклонений</div></div></div>
       </div>
-      <div class="savings-line">Экономия: ~96 часов/квартал + снижение эскалаций на 95% + рост NPS.</div>
-
-      <div class="note">
-        Единственная санкция за историю проекта (срыв срока всей командой) не связана напрямую с автоматизацией — влияние мониторинга на этот случай не подтверждено. Точно подтверждено снижение регулярных эскалаций.
-      </div>
+      <div class="savings-line">Рост доверия заказчика и снижение эскалаций на уровень выше.</div>
     </div>
   </div>
 
   <!-- ==================== CASE 4 ==================== -->
   <div class="case-card">
     <div class="case-header">
-      <h2>Кейс 4. Редизайн релизного комитета — из «тормоза» в эскалационный канал</h2>
+      <h2>Кейс 4. Редизайн процесса согласования изменений в планировании</h2>
       <span class="tag tag-process">Процесс</span><span class="tag tag-process">Управление изменениями</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
-      <p>~10 заявок в неделю. 3 члена комитета тратили по 10 часов каждый + приглашённые тимлиды и архитекторы по 1-2 часа в неделю. Согласование шло <strong>в среднем 2 дня</strong>. 5 фич в квартал блокировались: команды простаивали или выполняли некритичные работы.</p>
+      <p>Изменения в оценках работ проходили через согласующий комитет: длительное ожидание, дублирование данных в разных системах, перегрузы команд выявлялись с опозданием. Подавляющее большинство заявок получало одобрение, что обесценивало процесс.</p>
 
       <div class="section-title">Результат в числах</div>
       <table class="metrics">
         <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Эффект</th></tr>
-        <tr><td>Время согласования инициативы</td><td>~2 дня</td><td>Часы</td><td>−80%</td></tr>
-        <tr><td>Ручная работа комитета + приглашённых</td><td>~45 ч/нед (~500 ч/кв)</td><td>~10 ч/нед (~120 ч/кв)</td><td>−380 ч</td></tr>
-        <tr><td>Заблокированные фичи</td><td>5 в квартал</td><td>0</td><td>Устранено</td></tr>
-        <tr><td>Простой команд в ожидании РК</td><td>~700 ч/квартал</td><td>0</td><td>~700 тыс. ₽</td></tr>
+        <tr><td>Время прохождения инициативы</td><td>Несколько дней</td><td>Заметно быстрее</td><td>−80%+</td></tr>
+        <tr><td>Ручная работа согласующих</td><td>Несколько часов в неделю</td><td>Минимально</td><td>Кратное снижение</td></tr>
+        <tr><td>Дублирование данных</td><td>В двух системах</td><td>В одной системе</td><td>Устранено</td></tr>
+        <tr><td>Скорость доставки срочных работ</td><td>Блокировки</td><td>Без блокировок</td><td>Разблокировка</td></tr>
       </table>
 
       <div class="section-title">Процесс: до и после</div>
@@ -304,49 +293,48 @@
         <div class="diagram-box as-is">
           <h4>❌ AS-IS</h4>
           <ol>
-            <li>Инициатор создаёт заявку в Confluence</li>
-            <li>Ожидание в очереди РК (~2 дня)</li>
-            <li>Рассмотрение → в большинстве случаев «одобрить»</li>
-            <li>Внесение вручную в оценки (Jira)</li>
-            <li>Команда простаивает в ожидании</li>
+            <li>Инициатор оформляет заявку в системе документации</li>
+            <li>Ожидание в очереди комитета (несколько дней)</li>
+            <li>Рассмотрение → чаще всего одобрение</li>
+            <li>Внесение вручную в инструмент планирования</li>
+            <li>Команда ожидает решения</li>
           </ol>
-          <span class="time-badge">2 дня ожидания</span>
+          <span class="time-badge">Дни ожидания</span>
         </div>
         <div class="diagram-box to-be">
           <h4>✅ TO-BE</h4>
           <ol>
-            <li>Вносит изменение <strong>напрямую в Jira</strong></li>
-            <li>Дашборд: перегруз в норме? → принято</li>
-            <li>Перегруз? → РК идёт к команде и Dev Lead'у</li>
-            <li>Совместное решение: донор / фиксация рисков</li>
-            <li>Команда сразу берёт фичу в работу</li>
+            <li>Изменение вносится напрямую в инструмент планирования</li>
+            <li>Дашборд: перегруз в норме? → изменение принято</li>
+            <li>Перегруз? → комитет связывается с командой</li>
+            <li>Совместное решение: перераспределение или фиксация рисков</li>
+            <li>Команда сразу берёт работу в выполнение</li>
           </ol>
-          <span class="time-badge">0 дней ожидания</span>
+          <span class="time-badge">Без ожидания</span>
         </div>
       </div>
 
-      <div class="section-title">Визуализация экономии</div>
+      <div class="section-title">Визуализация эффекта</div>
       <div class="bar-chart">
-        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">~500 ч + простои</div></div></div>
-        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:24%">~120 ч</div></div></div>
+        <div class="bar-row"><span class="bar-label">Было</span><div class="bar-track"><div class="bar-fill red" style="width:100%">Дни ожидания + ручная работа</div></div></div>
+        <div class="bar-row"><span class="bar-label">Стало</span><div class="bar-track"><div class="bar-fill green" style="width:20%">Контроль только перегрузов</div></div></div>
       </div>
-      <div class="savings-line">Экономия: ~380 ч/квартал работы комитета + ~700 ч предотвращённого простоя команд.</div>
+      <div class="savings-line">Согласующий орган превратился из «тормоза» в «эскалационный канал».</div>
     </div>
   </div>
 
   <!-- ==================== SUMMARY ==================== -->
   <div class="summary-card">
-    <h2>Суммарный бизнес-эффект (в квартал)</h2>
+    <h2>Суммарный бизнес-эффект</h2>
     <div class="summary-grid">
-      <div class="summary-item"><div class="num">~1 300 ч</div><div class="label">Task Extractor: экономия планирования</div></div>
-      <div class="summary-item"><div class="num">~1 600 ч</div><div class="label">Financial Reports: предотвращённые простои</div></div>
-      <div class="summary-item"><div class="num">~96 ч</div><div class="label">Compliance Monitor: контроль тикетов</div></div>
-      <div class="summary-item"><div class="num">~1 100 ч</div><div class="label">Release Committee: комитет + простои</div></div>
+      <div class="summary-item"><div class="num">~95%</div><div class="label">снижение ручной рутины в планировании</div></div>
+      <div class="summary-item"><div class="num">~90%+</div><div class="label">снижение эскалаций от заказчика</div></div>
+      <div class="summary-item"><div class="num">1-2 FTE</div><div class="label">высвобождение ресурса на проект</div></div>
+      <div class="summary-item"><div class="num">0 ₽</div><div class="label">ongoing-расходы на поддержку</div></div>
     </div>
     <div class="summary-total">
-      Итого: <strong>~2 000 часов прямой экономии</strong> + <strong>~2 300 часов предотвращённых простоев</strong> ≈ <strong>5 млн ₽ / квартал</strong><br>
-      + до 40 FTE уровня PM переведены с рутины на управление.<br>
-      Затраты на внедрение: 1 неделя. Ongoing-расходы: 0 ₽.
+      Все решения написаны одним человеком без привлечения отдельных команд разработки.<br>
+      Инструменты в промышленной эксплуатации, есть документация и обученные пользователи.
     </div>
   </div>
 
@@ -354,10 +342,10 @@
   <div class="why-block">
     <h2>Почему это работает</h2>
     <ul>
-      <li><strong>Минимум ресурсов на старте.</strong> Все инструменты написаны одним человеком за неделю, без привлечения отдельных команд разработки и ИБ. Работают локально.</li>
-      <li><strong>Фокус на предотвращении убытков.</strong> Главная ценность — не экономия часов РП, а исключение простоя команд из 8-10 разработчиков из-за ошибок планирования и блокировок.</li>
-      <li><strong>В промышленной эксплуатации.</strong> Все решения используются регулярно, есть документация в Confluence и обученные пользователи.</li>
-      <li><strong>Преодоление сопротивления.</strong> Внедрения прошли через недоверие руководителей и консервативного комитета — за счёт фактов, аналитики и поддержки на уровне выше.</li>
+      <li><strong>Минимум ресурсов на старте.</strong> Решения написаны в свободное время, без привлечения ИБ и отдельных команд. Работают на уровне пользовательских запросов.</li>
+      <li><strong>Фокус на предотвращении убытков.</strong> Главная ценность — не экономия часов менеджеров, а исключение простоев команд и ошибок планирования.</li>
+      <li><strong>Устойчивость внедрения.</strong> Все решения приняты пользователями, несмотря на начальное сопротивление. За счёт фактов, аналитики и поддержки на уровне выше.</li>
+      <li><strong>Документация и передача.</strong> Для каждого решения написана страница с инструкцией, бизнес-логикой и исходным кодом.</li>
     </ul>
   </div>
 
