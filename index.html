@@ -7,44 +7,69 @@
 <style>
   :root {
     --bg: #f8f9fa; --card: #ffffff; --text: #1a1a2e; --muted: #6c757d;
-    --accent: #2563eb; --accent-light: #dbeafe; --green: #16a34a;
-    --green-light: #dcfce7; --red: #dc2626; --red-light: #fee2e2;
-    --border: #e5e7eb; --radius: 12px;
-    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.04);
+    --accent: #2563eb; --accent-dark: #1e3a8a; --accent-light: #dbeafe;
+    --green: #16a34a; --green-light: #dcfce7;
+    --red: #dc2626; --red-light: #fee2e2;
+    --orange: #ea580c; --orange-light: #ffedd5;
+    --purple: #7c3aed; --purple-light: #ede9fe;
+    --gold: #f59e0b;
+    --border: #e5e7eb; --radius: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.05);
+    --shadow-lg: 0 4px 24px rgba(37,99,235,.12);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height:1.6; }
-  .container { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+  html { scroll-behavior:smooth; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .container { max-width:1140px; margin:0 auto; padding:24px 20px 60px; }
 
-  .hero { text-align:center; padding:48px 20px 32px; }
-  .hero h1 { font-size:2rem; margin-bottom:8px; }
-  .hero .subtitle { font-size:1.1rem; color:var(--muted); margin-bottom:20px; }
-  .hero-stats { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
-  .hero-stat { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 28px; text-align:center; }
-  .hero-stat .num { font-size:1.6rem; font-weight:700; color:var(--accent); }
-  .hero-stat .label { font-size:.82rem; color:var(--muted); }
+  /* ===== HERO ===== */
+  .hero { text-align:center; padding:56px 20px 40px; background:linear-gradient(180deg,var(--accent-light) 0%,var(--bg) 100%); border-radius:0 0 32px 32px; }
+  .hero h1 { font-size:2.2rem; margin-bottom:6px; letter-spacing:-.02em; }
+  .hero .role { font-size:1.15rem; color:var(--accent); font-weight:600; margin-bottom:8px; }
+  .hero .subtitle { font-size:1rem; color:var(--muted); margin-bottom:24px; max-width:640px; margin-left:auto; margin-right:auto; }
+  .hero-stats { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .hero-stat { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 26px; text-align:center; min-width:140px; }
+  .hero-stat .num { font-size:1.7rem; font-weight:800; color:var(--accent); }
+  .hero-stat .label { font-size:.8rem; color:var(--muted); }
 
-  .case-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:32px; overflow:hidden; }
-  .case-header { padding:24px 28px 16px; border-bottom:1px solid var(--border); }
-  .case-header h2 { font-size:1.35rem; margin-bottom:4px; }
-  .case-header .tag { display:inline-block; font-size:.75rem; font-weight:600; padding:3px 10px; border-radius:20px; margin-right:6px; }
-  .tag-tech { background:var(--accent-light); color:var(--accent); }
-  .tag-process { background:#fef3c7; color:#92400e; }
-  .tag-monitoring { background:var(--green-light); color:var(--green); }
-  .case-body { padding:24px 28px; }
+  /* ===== SECTION HEADERS ===== */
+  .section-head { text-align:center; margin:48px 0 24px; }
+  .section-head h2 { font-size:1.6rem; letter-spacing:-.01em; }
+  .section-head p { color:var(--muted); font-size:.95rem; margin-top:4px; }
 
-  .section-title { font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:10px; margin-top:20px; }
+  /* ===== VALUE TYPE LEGEND ===== */
+  .value-legend { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+  .value-chip { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:24px; font-size:.85rem; font-weight:600; cursor:pointer; transition:transform .15s; text-decoration:none; }
+  .value-chip:hover { transform:translateY(-2px); }
+  .chip-time { background:var(--accent-light); color:var(--accent-dark); }
+  .chip-money { background:var(--green-light); color:#14532d; }
+  .chip-risk { background:var(--orange-light); color:#7c2d12; }
+  .chip-flow { background:var(--purple-light); color:#4c1d95; }
+
+  /* ===== CASE CARDS ===== */
+  .case-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:28px; overflow:hidden; transition:box-shadow .2s; }
+  .case-card:hover { box-shadow:var(--shadow-lg); }
+  .case-header { padding:22px 26px 14px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .case-header h2 { font-size:1.3rem; flex:1; min-width:260px; }
+  .value-badge { display:inline-flex; align-items:center; gap:5px; font-size:.78rem; font-weight:700; padding:5px 12px; border-radius:20px; white-space:nowrap; }
+  .badge-time { background:var(--accent-light); color:var(--accent-dark); }
+  .badge-money { background:var(--green-light); color:#14532d; }
+  .badge-risk { background:var(--orange-light); color:#7c2d12; }
+  .badge-flow { background:var(--purple-light); color:#4c1d95; }
+  .case-body { padding:22px 26px; }
+
+  .section-title { font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:10px; margin-top:18px; }
   .section-title:first-child { margin-top:0; }
 
-  table.metrics { width:100%; border-collapse:collapse; font-size:.92rem; margin-bottom:8px; }
+  table.metrics { width:100%; border-collapse:collapse; font-size:.9rem; margin-bottom:6px; }
   table.metrics th, table.metrics td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--border); }
-  table.metrics th { background:#f1f5f9; font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  table.metrics th { background:#f1f5f9; font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
   table.metrics td:last-child { font-weight:700; color:var(--green); white-space:nowrap; }
   table.metrics tr:last-child td { border-bottom:none; }
 
-  .diagrams { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+  .diagrams { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
   @media (max-width:700px){ .diagrams { grid-template-columns:1fr; } }
-  .diagram-box { border-radius:var(--radius); padding:16px 18px; font-size:.88rem; }
+  .diagram-box { border-radius:var(--radius); padding:16px 18px; font-size:.87rem; }
   .diagram-box.as-is { background:var(--red-light); border:1px solid #fecaca; }
   .diagram-box.to-be { background:var(--green-light); border:1px solid #bbf7d0; }
   .diagram-box h4 { font-size:.9rem; margin-bottom:10px; }
@@ -52,54 +77,93 @@
   .diagram-box.to-be h4 { color:var(--green); }
   .diagram-box ol { padding-left:18px; }
   .diagram-box li { margin-bottom:6px; }
-  .diagram-box .time-badge { display:inline-block; margin-top:10px; font-size:.8rem; font-weight:700; padding:3px 10px; border-radius:6px; }
+  .diagram-box .time-badge { display:inline-block; margin-top:10px; font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:6px; }
   .as-is .time-badge { background:var(--red); color:#fff; }
   .to-be .time-badge { background:var(--green); color:#fff; }
 
-  .key-effect { background:#f0f9ff; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:12px 16px; font-size:.9rem; font-weight:500; margin-top:12px; }
+  .key-effect { background:#f0f9ff; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:12px 16px; font-size:.9rem; font-weight:500; margin-top:14px; }
 
-  .quote { background:#f1f5f9; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:14px 18px; margin-top:16px; font-style:italic; font-size:.9rem; }
-  .quote .author { display:block; margin-top:6px; font-style:normal; font-weight:600; font-size:.8rem; color:var(--muted); }
+  /* ===== METHODOLOGY ===== */
+  .method-grid { display:grid; gap:16px; }
+  .method-step { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 26px; display:flex; gap:20px; align-items:flex-start; }
+  .method-num { font-size:2rem; font-weight:800; color:var(--accent-light); line-height:1; flex-shrink:0; width:52px; text-align:center; }
+  .method-step h3 { font-size:1.05rem; margin-bottom:4px; }
+  .method-step p { font-size:.9rem; color:var(--muted); }
 
-  .summary-card { background:linear-gradient(135deg, #1e3a5f, #2563eb); color:#fff; border-radius:var(--radius); padding:32px 28px; margin-bottom:32px; }
-  .summary-card h2 { font-size:1.4rem; margin-bottom:16px; }
-  .summary-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:14px; margin-bottom:20px; }
-  .summary-item { background:rgba(255,255,255,.12); border-radius:10px; padding:16px; text-align:center; }
-  .summary-item .num { font-size:1.5rem; font-weight:700; }
-  .summary-item .label { font-size:.8rem; opacity:.85; }
-  .summary-total { text-align:center; font-size:1.05rem; }
+  /* ===== VALUE FORMULA (Hormozi) ===== */
+  .formula-card { background:linear-gradient(135deg,#1e3a5f,#2563eb); color:#fff; border-radius:20px; padding:36px 32px; margin-bottom:28px; box-shadow:var(--shadow-lg); }
+  .formula-card h2 { font-size:1.4rem; margin-bottom:6px; }
+  .formula-card .sub { opacity:.85; font-size:.92rem; margin-bottom:24px; }
+  .formula { display:flex; flex-direction:column; align-items:center; margin:20px 0 28px; }
+  .formula .numerator { font-size:1.15rem; font-weight:700; padding:12px 28px; background:rgba(255,255,255,.14); border-radius:12px; text-align:center; }
+  .formula .divider { width:min(420px,100%); height:3px; background:var(--gold); margin:12px 0; border-radius:2px; }
+  .formula .denominator { font-size:1.15rem; font-weight:700; padding:12px 28px; background:rgba(255,255,255,.14); border-radius:12px; text-align:center; }
+  .formula-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:8px; }
+  .formula-var { background:rgba(255,255,255,.1); border-radius:12px; padding:16px; }
+  .formula-var .var-name { font-weight:700; font-size:.95rem; margin-bottom:4px; color:#fde68a; }
+  .formula-var .var-desc { font-size:.85rem; opacity:.9; }
 
-  .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
-  .skill-tag { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:6px 16px; font-size:.85rem; font-weight:500; box-shadow:var(--shadow); }
-  .contacts { text-align:center; padding:20px 0 0; }
-  .contacts a { color:var(--accent); text-decoration:none; font-weight:600; margin:0 12px; }
+  /* ===== REASONS ===== */
+  .reasons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .reason-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; }
+  .reason-card .icon { font-size:1.8rem; margin-bottom:10px; }
+  .reason-card h3 { font-size:1rem; margin-bottom:6px; }
+  .reason-card p { font-size:.88rem; color:var(--muted); }
 
-  .why-block { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 28px; margin-bottom:32px; }
-  .why-block h2 { font-size:1.2rem; margin-bottom:12px; }
-  .why-block ul { padding-left:20px; }
-  .why-block li { margin-bottom:8px; font-size:.95rem; }
+  /* ===== SKILLS ===== */
+  .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+  .skill-tag { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:7px 16px; font-size:.85rem; font-weight:500; box-shadow:var(--shadow); }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .testimonial { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; position:relative; }
+  .testimonial::before { content:'"'; font-size:3rem; color:var(--accent-light); position:absolute; top:8px; left:16px; line-height:1; }
+  .testimonial p { font-style:italic; font-size:.92rem; padding-top:20px; }
+  .testimonial .author { margin-top:12px; font-weight:600; font-size:.82rem; color:var(--muted); }
+
+  /* ===== CTA / CONTACTS ===== */
+  .cta-card { background:linear-gradient(135deg,var(--accent),var(--purple)); color:#fff; border-radius:20px; padding:36px 32px; text-align:center; margin-top:40px; }
+  .cta-card h2 { font-size:1.5rem; margin-bottom:8px; }
+  .cta-card p { opacity:.9; margin-bottom:20px; }
+  .cta-btn { display:inline-block; background:#fff; color:var(--accent-dark); font-weight:700; padding:14px 32px; border-radius:12px; text-decoration:none; font-size:1rem; transition:transform .15s; }
+  .cta-btn:hover { transform:translateY(-2px); }
+  .contacts { text-align:center; padding:24px 0 0; font-size:.9rem; color:var(--muted); }
+  .contacts a { color:var(--accent); text-decoration:none; font-weight:600; margin:0 10px; }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- HERO -->
+  <!-- ===== HERO ===== -->
   <div class="hero">
-    <h1>Дмитрий — системный аналитик</h1>
-    <p class="subtitle">Оптимизация процессов управления, планирования и контроля в крупной IT-компании</p>
+    <h1>Дмитрий</h1>
+    <div class="role">Системный аналитик · Оптимизация процессов</div>
+    <p class="subtitle">Убираю ручную рутину из планирования, контроля и отчётности. Превращаю хаос в управляемые процессы — без привлечения команд разработки.</p>
     <div class="hero-stats">
       <div class="hero-stat"><div class="num">4</div><div class="label">внедрённых решения</div></div>
-      <div class="hero-stat"><div class="num">~95%</div><div class="label">снижение ручной рутины</div></div>
-      <div class="hero-stat"><div class="num">~90%</div><div class="label">снижение эскалаций</div></div>
-      <div class="hero-stat"><div class="num">1-2 FТЕ</div><div class="label">высвобождение на проект</div></div>
+      <div class="hero-stat"><div class="num">~95%</div><div class="label">снижение рутины</div></div>
+      <div class="hero-stat"><div class="num">~90%</div><div class="label">меньше эскалаций</div></div>
+      <div class="hero-stat"><div class="num">1-2 FTE</div><div class="label">высвобождение на проект</div></div>
     </div>
   </div>
 
-  <!-- ==================== CASE 1 ==================== -->
-  <div class="case-card">
+  <!-- ===== VALUE TYPES LEGEND ===== -->
+  <div class="section-head">
+    <h2>Кейсы по типу ценности</h2>
+    <p>Каждое решение закрывает конкретный тип бизнес-боли</p>
+  </div>
+  <div class="value-legend">
+    <a class="value-chip chip-time" href="#case-time">⏱ Экономия времени</a>
+    <a class="value-chip chip-money" href="#case-money">💰 Предотвращение убытков</a>
+    <a class="value-chip chip-risk" href="#case-risk">🛡 Снижение рисков</a>
+    <a class="value-chip chip-flow" href="#case-flow">🔄 Устранение блокировок</a>
+  </div>
+
+  <!-- ===== CASE 1: TIME ===== -->
+  <div class="case-card" id="case-time">
     <div class="case-header">
-      <h2>Кейс 1. Автоматизация приоритизации задач при планировании</h2>
-      <span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira API</span><span class="tag tag-process">Планирование</span>
+      <h2>Автоматизация приоритизации задач при планировании</h2>
+      <span class="value-badge badge-time">⏱ Экономия времени</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
@@ -144,19 +208,14 @@
       <div class="key-effect">
         💡 Ключевой эффект: экономия времени позволила выделить сотрудника в помощь одному из проектов без ухудшения качества планирования.
       </div>
-
-      <div class="quote">
-        «Кроме значительной экономии времени кратно повысилось качество планирования, ошибок стало гораздо меньше»
-        <span class="author">— стейкхолдер проекта</span>
-      </div>
     </div>
   </div>
 
-  <!-- ==================== CASE 2 ==================== -->
-  <div class="case-card">
+  <!-- ===== CASE 2: MONEY ===== -->
+  <div class="case-card" id="case-money">
     <div class="case-header">
-      <h2>Кейс 2. Автоматизация отчёта по трудозатратам «план / факт / ёмкость»</h2>
-      <span class="tag tag-tech">Python</span><span class="tag tag-tech">REST API</span><span class="tag tag-tech">pandas</span>
+      <h2>Автоматизация отчёта по трудозатратам «план / факт / ёмкость»</h2>
+      <span class="value-badge badge-money">💰 Предотвращение убытков</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
@@ -200,16 +259,16 @@
       </div>
 
       <div class="key-effect">
-        💡 Ключевой эффект: решения по переброске ресурсов теперь принимаются на актуальных данных внутри квартала, а не постфактум.
+        💡 Ключевой эффект: решения по переброске ресурсов теперь принимаются на актуальных данных внутри квартала — до того, как простой станет убытком.
       </div>
     </div>
   </div>
 
-  <!-- ==================== CASE 3 ==================== -->
-  <div class="case-card">
+  <!-- ===== CASE 3: RISK ===== -->
+  <div class="case-card" id="case-risk">
     <div class="case-header">
-      <h2>Кейс 3. Мониторинг исполнения обязательств перед заказчиком</h2>
-      <span class="tag tag-monitoring">Мониторинг</span><span class="tag tag-tech">Python</span><span class="tag tag-tech">Jira</span>
+      <h2>Мониторинг исполнения обязательств перед заказчиком</h2>
+      <span class="value-badge badge-risk">🛡 Снижение рисков</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
@@ -253,11 +312,11 @@
     </div>
   </div>
 
-  <!-- ==================== CASE 4 ==================== -->
-  <div class="case-card">
+  <!-- ===== CASE 4: FLOW ===== -->
+  <div class="case-card" id="case-flow">
     <div class="case-header">
-      <h2>Кейс 4. Редизайн процесса согласования изменений в планировании</h2>
-      <span class="tag tag-process">Процесс</span><span class="tag tag-process">Управление изменениями</span>
+      <h2>Редизайн процесса согласования изменений в планировании</h2>
+      <span class="value-badge badge-flow">🔄 Устранение блокировок</span>
     </div>
     <div class="case-body">
       <div class="section-title">Проблема</div>
@@ -304,34 +363,137 @@
     </div>
   </div>
 
-  <!-- ==================== SUMMARY ==================== -->
-  <div class="summary-card">
-    <h2>Суммарный бизнес-эффект</h2>
-    <div class="summary-grid">
-      <div class="summary-item"><div class="num">~95%</div><div class="label">снижение ручной рутины в планировании</div></div>
-      <div class="summary-item"><div class="num">~90%+</div><div class="label">снижение эскалаций от заказчика</div></div>
-      <div class="summary-item"><div class="num">1-2 FTE</div><div class="label">высвобождение ресурса на проект</div></div>
-      <div class="summary-item"><div class="num">0 ₽</div><div class="label">ongoing-расходы на поддержку</div></div>
+  <!-- ===== METHODOLOGY ===== -->
+  <div class="section-head">
+    <h2>Как я работаю</h2>
+    <p>Методология, проверенная на 4 внедрениях</p>
+  </div>
+  <div class="method-grid">
+    <div class="method-step">
+      <div class="method-num">01</div>
+      <div>
+        <h3>Диагностика</h3>
+        <p>Наблюдаю процесс, выявляю узкие места и потери. Фиксирую, сколько времени уходит на рутину и где возникают ошибки.</p>
+      </div>
     </div>
-    <div class="summary-total">
-      Все решения написаны одним человеком без привлечения отдельных команд разработки.<br>
-      Инструменты в промышленной эксплуатации, есть документация и обученные пользователи.
+    <div class="method-step">
+      <div class="method-num">02</div>
+      <div>
+        <h3>Быстрый прототип</h3>
+        <p>Делаю минимальное решение без привлечения больших ресурсов и команд разработки. Часто — в свободное время, чтобы не тормозить основной поток.</p>
+      </div>
+    </div>
+    <div class="method-step">
+      <div class="method-num">03</div>
+      <div>
+        <h3>Доказательство ценности</h3>
+        <p>Демонстрирую результат на реальных данных: показываю конкретных кандидатов к исключению, конкретные отклонения, конкретную экономию.</p>
+      </div>
+    </div>
+    <div class="method-step">
+      <div class="method-num">04</div>
+      <div>
+        <h3>Преодоление сопротивления</h3>
+        <p>Собираю поддержку лидеров, готовлю аналитику потерь, при необходимости подключаю вышестоящее руководство. Факты вместо уговоров.</p>
+      </div>
+    </div>
+    <div class="method-step">
+      <div class="method-num">05</div>
+      <div>
+        <h3>Закрепление</h3>
+        <p>Документация, обучение пользователей, передача в эксплуатацию. Решение не «застревает» на мне — им может пользоваться любой.</p>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== WHY ==================== -->
-  <div class="why-block">
-    <h2>Почему это работает</h2>
-    <ul>
-      <li><strong>Минимум ресурсов на старте.</strong> Решения написаны в свободное время, без привлечения ИБ и отдельных команд. Работают на уровне пользовательских запросов.</li>
-      <li><strong>Фокус на предотвращении убытков.</strong> Главная ценность — не экономия часов менеджеров, а исключение простоев команд и ошибок планирования.</li>
-      <li><strong>Устойчивость внедрения.</strong> Все решения приняты пользователями, несмотря на начальное сопротивление. За счёт фактов, аналитики и поддержки на уровне выше.</li>
-      <li><strong>Документация и передача.</strong> Для каждого решения написана страница с инструкцией, бизнес-логикой и исходным кодом.</li>
-    </ul>
+  <!-- ===== VALUE FORMULA (Hormozi style) ===== -->
+  <div class="section-head">
+    <h2>Что вы получаете</h2>
+    <p>Ценность по формуле Алекса Хормози ($100M Offers)</p>
+  </div>
+  <div class="formula-card">
+    <h2>Формула ценности</h2>
+    <p class="sub">Чем выше числитель и ниже знаменатель — тем ценнее результат для вашего бизнеса</p>
+
+    <div class="formula">
+      <div class="numerator">Желаемый результат × Доказанная вероятность</div>
+      <div class="divider"></div>
+      <div class="denominator">Время до результата × Усилия заказчика</div>
+    </div>
+
+    <div class="formula-vars">
+      <div class="formula-var">
+        <div class="var-name">🎯 Желаемый результат</div>
+        <div class="var-desc">Процессы без ручной рутины, команды без простоев, решения на актуальных данных</div>
+      </div>
+      <div class="formula-var">
+        <div class="var-name">✅ Доказанная вероятность</div>
+        <div class="var-desc">4 решения в промышленной эксплуатации, измеримые эффекты «до / после»</div>
+      </div>
+      <div class="formula-var">
+        <div class="var-name">⚡ Время до результата</div>
+        <div class="var-desc">Прототип за дни, внедрение за недели — без месяцев согласований</div>
+      </div>
+      <div class="formula-var">
+        <div class="var-name">🤝 Усилия заказчика</div>
+        <div class="var-desc">Не нужна отдельная команда разработки. Минимум вашего вовлечения — доступ к данным и поддержка решения</div>
+      </div>
+    </div>
+
+    <div class="formula-vars" style="margin-top:14px;">
+      <div class="formula-var">
+        <div class="var-name">🛡 Гарантия</div>
+        <div class="var-desc">Каждое решение задокументировано: инструкция, бизнес-логика, исходный код. Если не приживётся — легко откатить без потерь</div>
+      </div>
+      <div class="formula-var">
+        <div class="var-name">📈 Бонус</div>
+        <div class="var-desc">Обучение пользователей и передача знаний вашей команде — решение остаётся у вас навсегда</div>
+      </div>
+    </div>
   </div>
 
-  <!-- ==================== SKILLS ==================== -->
-  <div class="section-title" style="margin-bottom:10px;">Стек</div>
+  <!-- ===== REASONS ===== -->
+  <div class="section-head">
+    <h2>Почему стоит работать со мной</h2>
+    <p>Причины, которые отличают меня от типовых подрядчиков</p>
+  </div>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="icon">💻</div>
+      <h3>Пишу код сам</h3>
+      <p>Не нужен отдельный разработчик. От идеи до работающего скрипта — один человек. Меньше коммуникационных потерь.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">🔥</div>
+      <h3>Преодолеваю сопротивление</h3>
+      <p>Есть опыт продавливания изменений через недоверие и консерватизм. Факты, аналитика, поддержка на уровне выше.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">📚</div>
+      <h3>Документирую и передаю</h3>
+      <p>Решения не «застревают» на мне. Инструкция, бизнес-логика и код передаются вашей команде.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">🎯</div>
+      <h3>Мыслю бизнес-результатом</h3>
+      <p>Не «автоматизация ради автоматизации». Только то, что экономит деньги или предотвращает убытки.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">⚡</div>
+      <h3>Быстрый старт</h3>
+      <p>Первый прототип — за дни. Не нужно ждать бюджета, закупки, выделения ресурсов.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">🔒</div>
+      <h3>Работаю в рамках ограничений</h3>
+      <p>Не нагружаю системы, обхожусь без ИБ-согласований там, где это возможно. Безопасно и легковесно.</p>
+    </div>
+  </div>
+
+  <!-- ===== SKILLS ===== -->
+  <div class="section-head">
+    <h2>Технологический стек</h2>
+  </div>
   <div class="skills-row">
     <span class="skill-tag">Python (pandas, openpyxl, requests)</span>
     <span class="skill-tag">REST API</span>
@@ -339,10 +501,32 @@
     <span class="skill-tag">BPMN / UML</span>
   </div>
 
-  <!-- ==================== CONTACTS ==================== -->
+  <!-- ===== TESTIMONIALS (bottom) ===== -->
+  <div class="section-head">
+    <h2>Отзывы</h2>
+    <p>Обезличенные цитаты от участников проектов</p>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>Кроме огромной экономии времени кратно повысилось качество планирования, ошибок стало гораздо меньше</p>
+      <div class="author">— стейкхолдер проекта</div>
+    </div>
+    <div class="testimonial">
+      <p>При поиске донора приходилось долго ждать, пока прогрузятся все системы. Теперь всё в плоском списке, картина стала понятнее</p>
+      <div class="author">— тимлид команды</div>
+    </div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta-card">
+    <h2>Хотите обсудить похожую задачу?</h2>
+    <p>Напишите — разберём вашу боль и прикинем, как её закрыть с минимальными затратами</p>
+    <a class="cta-btn" href="https://t.me/dmitrytkach">Написать в Telegram</a>
+  </div>
+
   <div class="contacts">
-    <a href="https://t.me/dmitrytkach">Telegram: @dmitrytkach</a>
-    <a href="https://www.linkedin.com/in/dmitrytkachenkospbu/">LinkedIn</a>
+    Telegram: <a href="https://t.me/dmitrytkach">@dmitrytkach</a> ·
+    LinkedIn: <a href="https://www.linkedin.com/in/dmitrytkachenkospbu/">профиль</a>
   </div>
 
 </div>
