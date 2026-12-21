@@ -12,7 +12,6 @@
     --red: #dc2626; --red-light: #fee2e2;
     --orange: #ea580c; --orange-light: #ffedd5;
     --purple: #7c3aed; --purple-light: #ede9fe;
-    --gold: #f59e0b;
     --border: #e5e7eb; --radius: 14px;
     --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.05);
     --shadow-lg: 0 4px 24px rgba(37,99,235,.12);
@@ -90,14 +89,18 @@
   .method-step h3 { font-size:1.05rem; margin-bottom:4px; }
   .method-step p { font-size:.9rem; color:var(--muted); }
 
-  /* ===== VALUE FORMULA (Hormozi) ===== */
+  /* ===== VALUE FORMULA ===== */
   .formula-card { background:linear-gradient(135deg,#1e3a5f,#2563eb); color:#fff; border-radius:20px; padding:36px 32px; margin-bottom:28px; box-shadow:var(--shadow-lg); }
   .formula-card h2 { font-size:1.4rem; margin-bottom:6px; }
   .formula-card .sub { opacity:.85; font-size:.92rem; margin-bottom:24px; }
-  .formula { display:flex; flex-direction:column; align-items:center; margin:20px 0 28px; }
-  .formula .numerator { font-size:1.15rem; font-weight:700; padding:12px 28px; background:rgba(255,255,255,.14); border-radius:12px; text-align:center; }
-  .formula .divider { width:min(420px,100%); height:3px; background:var(--gold); margin:12px 0; border-radius:2px; }
-  .formula .denominator { font-size:1.15rem; font-weight:700; padding:12px 28px; background:rgba(255,255,255,.14); border-radius:12px; text-align:center; }
+
+  .formula { display:flex; align-items:center; justify-content:center; gap:26px; margin:24px 0 34px; flex-wrap:wrap; }
+  .formula-label { font-size:1.8rem; font-weight:800; letter-spacing:.01em; }
+  .formula-fraction { display:flex; flex-direction:column; align-items:center; }
+  .formula-fraction .numerator,
+  .formula-fraction .denominator { font-size:1.05rem; font-weight:600; padding:10px 18px; text-align:center; }
+  .formula-fraction .fraction-line { width:100%; height:4px; background:#fff; border-radius:2px; margin:4px 0; }
+
   .formula-vars { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:8px; }
   .formula-var { background:rgba(255,255,255,.1); border-radius:12px; padding:16px; }
   .formula-var .var-name { font-weight:700; font-size:.95rem; margin-bottom:4px; color:#fde68a; }
@@ -325,7 +328,7 @@
       <div class="section-title">Результат в числах</div>
       <table class="metrics">
         <tr><th>Метрика</th><th>Было</th><th>Стало</th><th>Эффект</th></tr>
-        <tr><td>Время прохождения инициативы</td><td>Несколько дней</td><td>Заметно быстрее</td><td>−80%+</td></tr>
+        <tr><td>Время прохождения инициативы</td><td>Блокировка до очередного заседания</td><td>Заметно быстрее</td><td>−80%+</td></tr>
         <tr><td>Ручная работа согласующих</td><td>Несколько часов в неделю</td><td>Минимально</td><td>Кратное снижение</td></tr>
         <tr><td>Дублирование данных</td><td>В двух системах</td><td>В одной системе</td><td>Устранено</td></tr>
         <tr><td>Скорость доставки срочных работ</td><td>Блокировки</td><td>Без блокировок</td><td>Разблокировка</td></tr>
@@ -337,12 +340,12 @@
           <h4>❌ AS-IS</h4>
           <ol>
             <li>Инициатор оформляет заявку в системе документации</li>
-            <li>Ожидание в очереди комитета (несколько дней)</li>
+            <li>Блокировка до очередного заседания комитета</li>
             <li>Рассмотрение → чаще всего одобрение</li>
             <li>Внесение вручную в инструмент планирования</li>
             <li>Команда ожидает решения</li>
           </ol>
-          <span class="time-badge">Дни ожидания</span>
+          <span class="time-badge">Блокировка до заседания</span>
         </div>
         <div class="diagram-box to-be">
           <h4>✅ TO-BE</h4>
@@ -379,8 +382,8 @@
     <div class="method-step">
       <div class="method-num">02</div>
       <div>
-        <h3>Быстрый прототип</h3>
-        <p>Делаю минимальное решение без привлечения больших ресурсов и команд разработки. Часто — в свободное время, чтобы не тормозить основной поток.</p>
+        <h3>Быстрый пилот</h3>
+        <p>Делаю работающее решение в короткий срок — без привлечения команд разработки и месяцев согласований. Вы получаете результат, а не процесс.</p>
       </div>
     </div>
     <div class="method-step">
@@ -406,19 +409,22 @@
     </div>
   </div>
 
-  <!-- ===== VALUE FORMULA (Hormozi style) ===== -->
+  <!-- ===== VALUE FORMULA ===== -->
   <div class="section-head">
     <h2>Что вы получаете</h2>
-    <p>Ценность по формуле Алекса Хормози ($100M Offers)</p>
+    <p>Как измеряется ценность моей работы для вашего бизнеса</p>
   </div>
   <div class="formula-card">
     <h2>Формула ценности</h2>
-    <p class="sub">Чем выше числитель и ниже знаменатель — тем ценнее результат для вашего бизнеса</p>
+    <p class="sub">Чем выше числитель и ниже знаменатель — тем ценнее результат</p>
 
     <div class="formula">
-      <div class="numerator">Желаемый результат × Доказанная вероятность</div>
-      <div class="divider"></div>
-      <div class="denominator">Время до результата × Усилия заказчика</div>
+      <div class="formula-label">Ценность =</div>
+      <div class="formula-fraction">
+        <div class="numerator">Желаемый результат × Доказанная вероятность</div>
+        <div class="fraction-line"></div>
+        <div class="denominator">Время до результата × Усилия заказчика</div>
+      </div>
     </div>
 
     <div class="formula-vars">
@@ -432,7 +438,7 @@
       </div>
       <div class="formula-var">
         <div class="var-name">⚡ Время до результата</div>
-        <div class="var-desc">Прототип за дни, внедрение за недели — без месяцев согласований</div>
+        <div class="var-desc">Пилот за дни, внедрение за недели — без месяцев согласований</div>
       </div>
       <div class="formula-var">
         <div class="var-name">🤝 Усилия заказчика</div>
@@ -481,7 +487,7 @@
     <div class="reason-card">
       <div class="icon">⚡</div>
       <h3>Быстрый старт</h3>
-      <p>Первый прототип — за дни. Не нужно ждать бюджета, закупки, выделения ресурсов.</p>
+      <p>Первый пилот — за дни. Не нужно ждать бюджета, закупки, выделения ресурсов.</p>
     </div>
     <div class="reason-card">
       <div class="icon">🔒</div>
@@ -501,7 +507,7 @@
     <span class="skill-tag">BPMN / UML</span>
   </div>
 
-  <!-- ===== TESTIMONIALS (bottom) ===== -->
+  <!-- ===== TESTIMONIALS ===== -->
   <div class="section-head">
     <h2>Отзывы</h2>
     <p>Обезличенные цитаты от участников проектов</p>
