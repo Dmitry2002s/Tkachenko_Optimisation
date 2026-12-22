@@ -21,7 +21,6 @@
   body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   .container { max-width:1140px; margin:0 auto; padding:24px 20px 60px; }
 
-  /* ===== HERO ===== */
   .hero { text-align:center; padding:56px 20px 40px; background:linear-gradient(180deg,var(--accent-light) 0%,var(--bg) 100%); border-radius:0 0 32px 32px; }
   .hero h1 { font-size:2.2rem; margin-bottom:6px; letter-spacing:-.02em; }
   .hero .role { font-size:1.15rem; color:var(--accent); font-weight:600; margin-bottom:8px; }
@@ -31,12 +30,10 @@
   .hero-stat .num { font-size:1.7rem; font-weight:800; color:var(--accent); }
   .hero-stat .label { font-size:.8rem; color:var(--muted); }
 
-  /* ===== SECTION HEADERS ===== */
   .section-head { text-align:center; margin:48px 0 24px; }
   .section-head h2 { font-size:1.6rem; letter-spacing:-.01em; }
   .section-head p { color:var(--muted); font-size:.95rem; margin-top:4px; }
 
-  /* ===== VALUE TYPE LEGEND ===== */
   .value-legend { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
   .value-chip { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:24px; font-size:.85rem; font-weight:600; cursor:pointer; transition:transform .15s; text-decoration:none; }
   .value-chip:hover { transform:translateY(-2px); }
@@ -45,7 +42,6 @@
   .chip-risk { background:var(--orange-light); color:#7c2d12; }
   .chip-flow { background:var(--purple-light); color:#4c1d95; }
 
-  /* ===== COLLAPSIBLE CASE CARDS ===== */
   details.case-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:20px; overflow:hidden; transition:box-shadow .2s; }
   details.case-card:hover { box-shadow:var(--shadow-lg); }
   details.case-card summary { cursor:pointer; list-style:none; padding:22px 26px; }
@@ -94,7 +90,6 @@
 
   .key-effect { background:#f0f9ff; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:12px 16px; font-size:.9rem; font-weight:500; margin-top:14px; }
 
-  /* ===== METHODOLOGY ===== */
   .method-grid { display:grid; gap:16px; }
   .method-step { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 26px; display:flex; gap:20px; align-items:flex-start; }
   .method-num { font-size:2rem; font-weight:800; color:var(--accent-light); line-height:1; flex-shrink:0; width:52px; text-align:center; }
@@ -102,7 +97,6 @@
   .method-step p { font-size:.9rem; color:var(--muted); }
   .method-step.legal { border-left:4px solid var(--accent); }
 
-  /* ===== VALUE FORMULA ===== */
   .formula-card { background:linear-gradient(135deg,#1e3a5f,#2563eb); color:#fff; border-radius:20px; padding:36px 32px; margin-bottom:28px; box-shadow:var(--shadow-lg); }
   .formula-card h2 { font-size:1.4rem; margin-bottom:6px; }
   .formula-card .sub { opacity:.85; font-size:.92rem; margin-bottom:24px; }
@@ -116,7 +110,6 @@
   .formula-var .var-name { font-weight:700; font-size:.95rem; margin-bottom:4px; color:#fde68a; }
   .formula-var .var-desc { font-size:.85rem; opacity:.9; }
 
-  /* ===== LEGAL GUARANTEES ===== */
   .legal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
   .legal-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; }
   .legal-card .icon { font-size:1.8rem; margin-bottom:10px; }
@@ -124,14 +117,12 @@
   .legal-card ul { padding-left:18px; }
   .legal-card li { font-size:.86rem; color:var(--muted); margin-bottom:6px; }
 
-  /* ===== REASONS ===== */
   .reasons-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
   .reason-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; }
   .reason-card .icon { font-size:1.8rem; margin-bottom:10px; }
   .reason-card h3 { font-size:1rem; margin-bottom:6px; }
   .reason-card p { font-size:.88rem; color:var(--muted); }
 
-  /* ===== FAQ ===== */
   details.faq-item { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:12px; overflow:hidden; }
   details.faq-item summary { cursor:pointer; list-style:none; padding:18px 22px; font-weight:600; font-size:.98rem; display:flex; justify-content:space-between; align-items:center; gap:12px; }
   details.faq-item summary::-webkit-details-marker { display:none; }
@@ -144,18 +135,15 @@
   .faq-answer li { margin-bottom:6px; }
   .faq-answer strong { color:var(--text); }
 
-  /* ===== SKILLS ===== */
   .skills-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
   .skill-tag { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:7px 16px; font-size:.85rem; font-weight:500; box-shadow:var(--shadow); }
 
-  /* ===== TESTIMONIALS ===== */
   .testimonials { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
   .testimonial { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; position:relative; }
   .testimonial::before { content:'"'; font-size:3rem; color:var(--accent-light); position:absolute; top:8px; left:16px; line-height:1; }
   .testimonial p { font-style:italic; font-size:.92rem; padding-top:20px; }
   .testimonial .author { margin-top:12px; font-weight:600; font-size:.82rem; color:var(--muted); }
 
-  /* ===== CTA / CONTACTS ===== */
   .cta-card { background:linear-gradient(135deg,var(--accent),var(--purple)); color:#fff; border-radius:20px; padding:36px 32px; text-align:center; margin-top:40px; }
   .cta-card h2 { font-size:1.5rem; margin-bottom:8px; }
   .cta-card p { opacity:.9; margin-bottom:20px; }
@@ -163,12 +151,21 @@
   .cta-btn:hover { transform:translateY(-2px); }
   .contacts { text-align:center; padding:24px 0 0; font-size:.9rem; color:var(--muted); }
   .contacts a { color:var(--accent); text-decoration:none; font-weight:600; margin:0 10px; }
+
+  /* Блок разделения бесплатно/платно */
+  .support-split { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:700px){ .support-split { grid-template-columns:1fr; } }
+  .support-col { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .support-col h4 { font-size:.9rem; margin-bottom:8px; }
+  .support-col.free h4 { color:var(--green); }
+  .support-col.paid h4 { color:var(--accent); }
+  .support-col ul { padding-left:18px; }
+  .support-col li { font-size:.85rem; color:var(--muted); margin-bottom:4px; }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- ===== HERO ===== -->
   <div class="hero">
     <h1>Дмитрий</h1>
     <div class="role">Системный аналитик · Оптимизация процессов</div>
@@ -181,7 +178,6 @@
     </div>
   </div>
 
-  <!-- ===== VALUE TYPES LEGEND ===== -->
   <div class="section-head">
     <h2>Кейсы по типу ценности</h2>
     <p>Каждое решение закрывает конкретный тип бизнес-боли. Нажмите, чтобы развернуть кейс.</p>
@@ -193,7 +189,6 @@
     <a class="value-chip chip-flow" href="#case-flow">🔄 Устранение блокировок</a>
   </div>
 
-  <!-- ===== CASE 1: TIME ===== -->
   <details class="case-card" id="case-time">
     <summary>
       <div class="case-summary-header">
@@ -254,7 +249,6 @@
     </div>
   </details>
 
-  <!-- ===== CASE 2: MONEY ===== -->
   <details class="case-card" id="case-money">
     <summary>
       <div class="case-summary-header">
@@ -316,7 +310,6 @@
     </div>
   </details>
 
-  <!-- ===== CASE 3: RISK ===== -->
   <details class="case-card" id="case-risk">
     <summary>
       <div class="case-summary-header">
@@ -373,7 +366,6 @@
     </div>
   </details>
 
-  <!-- ===== CASE 4: FLOW ===== -->
   <details class="case-card" id="case-flow">
     <summary>
       <div class="case-summary-header">
@@ -432,7 +424,6 @@
     </div>
   </details>
 
-  <!-- ===== METHODOLOGY (расширенная) ===== -->
   <div class="section-head">
     <h2>Как я работаю</h2>
     <p>Полный цикл: от первого контакта до сдачи работ. Юридические этапы встроены в процесс.</p>
@@ -484,12 +475,11 @@
       <div class="method-num">07</div>
       <div>
         <h3>Закрепление и сдача</h3>
-        <p>Документация, обучение пользователей, подписание акта. Гарантийная поддержка 2-4 недели. Решение не «застревает» на мне.</p>
+        <p>Документация, обучение пользователей, подписание акта. Дальше — на выбор: решение живёт самостоятельно у вашей команды, либо подключается <strong>опциональное долгосрочное сопровождение</strong> по прозрачной ставке.</p>
       </div>
     </div>
   </div>
 
-  <!-- ===== VALUE FORMULA ===== -->
   <div class="section-head">
     <h2>Что вы получаете</h2>
     <p>Как измеряется ценность моей работы для вашего бизнеса</p>
@@ -528,17 +518,16 @@
 
     <div class="formula-vars" style="margin-top:14px;">
       <div class="formula-var">
-        <div class="var-name">🛡 Гарантия</div>
-        <div class="var-desc">Каждое решение задокументировано: инструкция, бизнес-логика, исходный код. Если не приживётся — легко откатить без потерь</div>
+        <div class="var-name">🛡 Гарантия и сопровождение</div>
+        <div class="var-desc">Исправление багов в сданном коде — бесплатно. Корректировки под изменившиеся системы и требования — отдельная услуга по прозрачной почасовой ставке</div>
       </div>
       <div class="formula-var">
         <div class="var-name">📈 Бонус</div>
-        <div class="var-desc">Обучение пользователей и передача знаний вашей команде — решение остаётся у вас навсегда</div>
+        <div class="var-desc">Обучение пользователей и передача знаний вашей команде — решение остаётся у вас навсегда, даже без сопровождения</div>
       </div>
     </div>
   </div>
 
-  <!-- ===== LEGAL GUARANTEES ===== -->
   <div class="section-head">
     <h2>Юридические и технические гарантии</h2>
     <p>Как я работаю с безопасностью, авторскими правами и документами</p>
@@ -573,12 +562,11 @@
         <li><strong>NDA</strong> — ваш шаблон или мой, обсуждаемо</li>
         <li><strong>ТЗ фиксируется письменно</strong> до старта работ</li>
         <li>По завершении — <strong>акт выполненных работ</strong> и полная передача кода + документации</li>
-        <li><strong>Гарантийная поддержка 2-4 недели</strong> после сдачи</li>
+        <li><strong>Долгосрочное сопровождение</strong> — отдельная услуга по прозрачной почасовой ставке, без обязательств</li>
       </ul>
     </div>
   </div>
 
-  <!-- ===== REASONS ===== -->
   <div class="section-head">
     <h2>Почему стоит работать со мной</h2>
     <p>Причины, которые отличают меня от типовых подрядчиков</p>
@@ -610,13 +598,12 @@
       <p>Первый пилот — за дни. Не нужно ждать бюджета, закупки, выделения ресурсов.</p>
     </div>
     <div class="reason-card">
-      <div class="icon">🔒</div>
-      <h3>Безопасность по умолчанию</h3>
-      <p>Готовлю решения к прохождению вашего аудита ИБ: минимальные привилегии, логирование, работа в вашем контуре.</p>
+      <div class="icon">🔄</div>
+      <h3>Долгосрочное сопровождение</h3>
+      <p>Не исчезаю после сдачи. Корректировки под изменившиеся системы — отдельная услуга по доступной и понятной ставке.</p>
     </div>
   </div>
 
-  <!-- ===== FAQ ===== -->
   <div class="section-head">
     <h2>Часто задаваемые вопросы</h2>
     <p>Ответы на вопросы, которые обычно задают заказчики до старта</p>
@@ -658,8 +645,35 @@
       <p><strong>2. Оформление (3-7 дней):</strong> NDA, договор, согласование ТЗ, предоплата 30-50%.</p>
       <p><strong>3. Погружение и прототип (1-2 недели):</strong> доступ к системам через ваш контур, прототип, демо на реальных данных.</p>
       <p><strong>4. Разработка и внедрение (2-4 недели):</strong> реализация, прохождение ИБ-аудита, документация, обучение пользователей.</p>
-      <p><strong>5. Сдача:</strong> акт выполненных работ, гарантийная поддержка 2-4 недели.</p>
+      <p><strong>5. Сдача:</strong> акт выполненных работ + опциональное долгосрочное сопровождение по отдельному соглашению.</p>
       <p><strong>Кто пишет ТЗ:</strong> по умолчанию я, на основе диагностики. Если у вас есть свои аналитики и свой процесс — работаю в связке или по готовому ТЗ.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Что бесплатно, а что платно после сдачи проекта?</summary>
+    <div class="faq-answer">
+      <p>Чётко разделяю два типа работ после сдачи:</p>
+      <div class="support-split">
+        <div class="support-col free">
+          <h4>✅ Бесплатно (гарантия)</h4>
+          <ul>
+            <li>Исправление багов в сданном коде</li>
+            <li>Консультации вашей команды по использованию решения</li>
+            <li>Разъяснения по документации и бизнес-логике</li>
+          </ul>
+        </div>
+        <div class="support-col paid">
+          <h4>💳 Платно (сопровождение)</h4>
+          <ul>
+            <li>Корректировки под изменившиеся API и форматы данных</li>
+            <li>Адаптация под новые требования бизнеса</li>
+            <li>Миграции при смене систем</li>
+            <li>Расширение функционала</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:14px;">Сопровождение оформляется отдельным соглашением по <strong>прозрачной почасовой ставке</strong>. Без обязательств — если решение стабильно, вы можете не платить ничего. Ставка и условия обсуждаются индивидуально, но всегда ниже рынка — это не основной доход, а способ оставаться в контексте ваших задач.</p>
     </div>
   </details>
 
@@ -673,7 +687,6 @@
     </div>
   </details>
 
-  <!-- ===== SKILLS ===== -->
   <div class="section-head">
     <h2>Технологический стек</h2>
   </div>
@@ -684,7 +697,6 @@
     <span class="skill-tag">BPMN / UML</span>
   </div>
 
-  <!-- ===== TESTIMONIALS ===== -->
   <div class="section-head">
     <h2>Отзывы</h2>
     <p>Обезличенные цитаты от участников проектов</p>
@@ -700,7 +712,6 @@
     </div>
   </div>
 
-  <!-- ===== CTA ===== -->
   <div class="cta-card">
     <h2>Хотите обсудить похожую задачу?</h2>
     <p>Напишите — разберём вашу боль и прикинем, как её закрыть с минимальными затратами. Первичная консультация бесплатна.</p>
@@ -715,7 +726,6 @@
 </div>
 
 <script>
-// Автораскрытие кейса при клике на чип типа ценности
 document.querySelectorAll('.value-chip').forEach(function(chip){
   chip.addEventListener('click', function(){
     var target = document.querySelector(this.getAttribute('href'));
